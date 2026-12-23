@@ -1,0 +1,482 @@
+/* =========================================================
+   Portfolio — shared styles
+   --u is the size of one "Windows 98 pixel". Everything in the
+   taskbar and windows is measured in it, so the chrome scales
+   as one piece on phones, laptops and big monitors.
+   ========================================================= */
+
+:root {
+  --u: 1px;
+
+  /* Windows 98 greys */
+  --face: #c0c0c0;
+  --light: #dfdfdf;
+  --white: #ffffff;
+  --shadow: #808080;
+  --dark: #000000;
+
+  /* Cobalt twist (title bars, selection) */
+  --cobalt: #0a32a8;
+  --cobalt-hi: #3a78e8;
+
+  /* Editorial */
+  --ink: #0e1633;
+  --paper: #fffdf9;
+  --warm: #fff7ea;
+  --rule: rgba(14, 22, 51, 0.16);
+  --sky: #78a3cf;
+
+  --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --chrome: Tahoma, "Microsoft Sans Serif", "MS Sans Serif", Geneva, Verdana, sans-serif;
+
+  --tb-h: calc(40 * var(--u) + env(safe-area-inset-bottom, 0px));
+
+  /* Win98 bevels */
+  --raised:
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--dark),
+    inset var(--u) var(--u) var(--light),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) var(--shadow),
+    inset calc(2 * var(--u)) calc(2 * var(--u)) var(--white);
+  --raised-btn:
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--dark),
+    inset var(--u) var(--u) var(--white),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) var(--shadow),
+    inset calc(2 * var(--u)) calc(2 * var(--u)) var(--light);
+  --pressed:
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white),
+    inset var(--u) var(--u) var(--dark),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) var(--light),
+    inset calc(2 * var(--u)) calc(2 * var(--u)) var(--shadow);
+  --sunken:
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white),
+    inset var(--u) var(--u) var(--shadow),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) var(--light),
+    inset calc(2 * var(--u)) calc(2 * var(--u)) var(--dark);
+}
+
+@media (min-width: 380px) { :root { --u: 1.25px; } }
+@media (min-width: 700px) and (min-height: 520px) { :root { --u: 1.5px; } }
+@media (min-width: 1800px) and (min-height: 1000px) { :root { --u: 2px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--sky) url("../assets/clouds.jpg") center / cover no-repeat;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: var(--cobalt); color: var(--white); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Stage: everything above the taskbar ---------- */
+
+.stage {
+  position: fixed;
+  inset: 0 0 var(--tb-h) 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  padding: 3dvh 0;
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: -2dvh;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: min(22vw, 15dvh, 10.5rem);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--warm);
+  text-shadow: 0 0 0.5em rgba(16, 48, 128, 0.18);
+}
+
+.car {
+  display: block;
+  width: min(100vw, 1180px, 140dvh);
+  height: auto;
+  margin-top: max(-1.5dvh, -12px);
+}
+
+/* ---------- Taskbar ---------- */
+
+.taskbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  height: var(--tb-h);
+  padding: calc(4 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u) + env(safe-area-inset-bottom, 0px));
+  padding-left: max(calc(3 * var(--u)), env(safe-area-inset-left, 0px));
+  padding-right: max(calc(3 * var(--u)), env(safe-area-inset-right, 0px));
+  background: var(--face);
+  box-shadow: inset 0 var(--u) var(--light), inset 0 calc(2 * var(--u)) var(--white);
+  font-family: var(--chrome);
+}
+
+.tb-tasks { display: flex; gap: calc(3 * var(--u)); }
+
+.tb-btn {
+  position: relative;
+  display: block;
+  width: calc(64 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tb-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@media (min-resolution: 2dppx) {
+  .tb-btn img { image-rendering: pixelated; }
+}
+
+.tb-btn .v-down,
+.tb-btn .v-on { visibility: hidden; }
+
+.tb-btn:active .v-up,
+.tb-btn:active .v-on { visibility: hidden; }
+.tb-btn:active .v-down { visibility: visible; }
+
+.tb-btn.is-current .v-up,
+.tb-btn[aria-expanded="true"] .v-up { visibility: hidden; }
+.tb-btn.is-current .v-on,
+.tb-btn[aria-expanded="true"] .v-on { visibility: visible; }
+
+.tb-btn:focus { outline: none; }
+.tb-btn:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: calc(4 * var(--u));
+  outline: var(--u) dotted var(--dark);
+}
+
+.tray {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: calc(32 * var(--u));
+  padding: 0 calc(9 * var(--u));
+  box-shadow: inset var(--u) var(--u) var(--shadow), inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white);
+  cursor: default;
+}
+
+.clock {
+  display: block;
+  height: calc(7 * var(--u));
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* ---------- Windows ---------- */
+
+.win {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(3 * var(--u));
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: var(--dark);
+  font-family: var(--chrome);
+  font-size: calc(11 * var(--u));
+  -webkit-font-smoothing: none;
+}
+
+.win--popup {
+  position: fixed;
+  z-index: 40;
+  width: min(calc(300 * var(--u)), 92vw);
+}
+
+.win--popup[hidden] { display: none; }
+
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  flex: none;
+  height: calc(18 * var(--u));
+  padding: 0 calc(2 * var(--u)) 0 calc(4 * var(--u));
+  background: linear-gradient(90deg, var(--cobalt), var(--cobalt-hi));
+  color: var(--white);
+  font-weight: 700;
+  user-select: none;
+}
+
+.win--popup .win__bar { cursor: move; touch-action: none; }
+
+.win__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(16 * var(--u));
+  height: calc(14 * var(--u));
+  padding: 0;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised-btn);
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.win__close svg {
+  width: calc(8 * var(--u));
+  height: calc(7 * var(--u));
+  shape-rendering: crispEdges;
+}
+
+.win__close:active { box-shadow: var(--pressed); }
+.win__close:active svg { transform: translate(var(--u), var(--u)); }
+.win__close:focus { outline: none; }
+.win__close:focus-visible { outline: var(--u) dotted var(--dark); outline-offset: calc(-4 * var(--u)); }
+
+/* White sunken content area */
+.field {
+  margin-top: calc(2 * var(--u));
+  padding: calc(2 * var(--u));
+  background: var(--white);
+  box-shadow: var(--sunken);
+}
+
+.statusbar {
+  display: flex;
+  margin-top: calc(2 * var(--u));
+}
+
+.statusbar span {
+  flex: 1;
+  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  box-shadow: inset var(--u) var(--u) var(--shadow), inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white);
+}
+
+/* ---------- Projects list (popup) ---------- */
+
+.proj-list {
+  list-style: none;
+  margin: 0;
+  padding: calc(4 * var(--u)) 0;
+  max-height: min(55dvh, calc(260 * var(--u)));
+  overflow-y: auto;
+}
+
+.proj {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(3 * var(--u)) calc(6 * var(--u));
+  color: var(--dark);
+  text-decoration: none;
+}
+
+.proj__icon {
+  flex: none;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  outline: var(--u) dotted #a8a8a8;
+  outline-offset: calc(-1 * var(--u));
+}
+
+.proj__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.proj__icon:has(img) { outline: none; }
+
+.proj__label { padding: var(--u) calc(2 * var(--u)); }
+
+.proj:hover .proj__label,
+.proj:focus-visible .proj__label {
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.proj:focus { outline: none; }
+.proj:focus-visible .proj__label { outline: var(--u) dotted var(--warm); outline-offset: calc(-1 * var(--u)); }
+
+.proj-empty { padding: calc(8 * var(--u)); color: var(--shadow); }
+
+/* ---------- Document windows (resume, contact, projects) ---------- */
+
+.win--doc {
+  width: min(94vw, 860px);
+  height: 100%;
+  max-height: 100%;
+}
+
+.win--dialog {
+  width: min(92vw, 520px);
+  max-height: 100%;
+}
+
+.doc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--paper);
+  -webkit-font-smoothing: auto;
+  scrollbar-color: var(--face) #e9e9e9;
+}
+
+.doc::-webkit-scrollbar { width: calc(16 * var(--u)); }
+.doc::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--face) 0 25%, var(--white) 0 50%) 0 0 / calc(2 * var(--u)) calc(2 * var(--u));
+}
+.doc::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--raised-btn); }
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 56px) clamp(36px, 6vw, 72px);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.page h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.page .lede {
+  margin: 0.9rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: rgba(14, 22, 51, 0.72);
+}
+
+.page a { color: var(--cobalt); text-underline-offset: 0.18em; }
+.page a:hover { color: var(--ink); }
+
+/* Swiss rows: label column + content column */
+.row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.25rem 2rem;
+  padding: 1.25rem 0 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.page > .row:first-of-type { margin-top: 2.5rem; border-top-color: var(--ink); }
+
+.row h2,
+.row-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.row > div > :first-child { margin-top: 0; }
+.row p { margin: 0.4rem 0 0; }
+.row ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.row li + li { margin-top: 0.25rem; }
+
+.entry + .entry { margin-top: 1.4rem; }
+
+.entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.entry h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.entry__when { font-variant-numeric: tabular-nums; color: rgba(14, 22, 51, 0.62); }
+.entry__where { margin: 0.1rem 0 0; color: rgba(14, 22, 51, 0.72); }
+
+.contact-list { margin: 0; }
+.contact-list dd { margin: 0; font-size: 1.125rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Win98 push button ---------- */
+
+.btn98 {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(75 * var(--u));
+  height: calc(23 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised-btn);
+  color: var(--dark);
+  font-family: var(--chrome);
+  font-size: calc(11 * var(--u));
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-font-smoothing: none;
+}
+
+.page a.btn98, .page a.btn98:hover { color: var(--dark); }
+.btn98:active { box-shadow: var(--pressed); padding: var(--u) calc(11 * var(--u)) 0 calc(13 * var(--u)); }
+.btn98:focus { outline: none; }
+.btn98:focus-visible { outline: var(--u) dotted var(--dark); outline-offset: calc(-4 * var(--u)); }
+
+.contact-list { margin-top: 2.5rem; }
+.contact-list .row:first-child { border-top-color: var(--ink); }

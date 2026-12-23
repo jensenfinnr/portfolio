@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Project 2 — Your Name</title>
+  <meta name="description" content="Project 2 by Your Name.">
+  <meta name="theme-color" content="#c0c0c0">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+  <main class="stage">
+    <article class="win win--doc" aria-labelledby="win-title">
+      <div class="win__bar">
+        <h1 class="win__title" id="win-title">Project 2</h1>
+        <a class="win__close" href="../index.html" aria-label="Close and go home"><svg viewBox="0 0 8 7" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z"/></svg></a>
+      </div>
+      <div class="field doc">
+        <div class="page">
+          <h1>Project 2</h1>
+          <p class="lede">A one-line summary of what this project is.</p>
+
+          <section class="row">
+            <h2>About</h2>
+            <div>
+              <p>Describe the project here: what it was for, what you made, and how it turned out.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <nav class="taskbar" aria-label="Main">
+    <div class="tb-tasks">
+      <button type="button" class="tb-btn is-current" data-projects-toggle aria-expanded="false" aria-controls="projects-window"><img class="v-up" src="../assets/icons/projects.png" alt="Projects" width="64" height="32"><img class="v-down" src="../assets/icons/projects-pressed.png" alt="" width="64" height="32"><img class="v-on" src="../assets/icons/projects-active.png" alt="" width="64" height="32"></button>
+      <a class="tb-btn" href="../resume.html"><img class="v-up" src="../assets/icons/resume.png" alt="Resume" width="64" height="32"><img class="v-down" src="../assets/icons/resume-pressed.png" alt="" width="64" height="32"><img class="v-on" src="../assets/icons/resume-active.png" alt="" width="64" height="32"></a>
+      <a class="tb-btn" href="../contact.html"><img class="v-up" src="../assets/icons/contact.png" alt="Contact" width="64" height="32"><img class="v-down" src="../assets/icons/contact-pressed.png" alt="" width="64" height="32"><img class="v-on" src="../assets/icons/contact-active.png" alt="" width="64" height="32"></a>
+    </div>
+    <div class="tray">
+      <canvas class="clock" width="38" height="7" aria-hidden="true"></canvas>
+      <time class="sr-only" data-clock-text></time>
+    </div>
+  </nav>
+
+  <script src="../js/projects.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

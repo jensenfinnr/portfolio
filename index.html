@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name, based in Erie and Pittsburgh.">
+  <meta name="theme-color" content="#c0c0c0">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <main class="stage">
+    <div class="hero">
+      <h1 class="headline">Portfolio</h1>
+      <picture>
+        <source srcset="assets/car-still.png" media="(prefers-reduced-motion: reduce)">
+        <img class="car" src="assets/car-spin.gif" alt="A pixelated sports car spinning in place" width="1280" height="414">
+      </picture>
+    </div>
+  </main>
+  <nav class="taskbar" aria-label="Main">
+    <div class="tb-tasks">
+      <button type="button" class="tb-btn" data-projects-toggle aria-expanded="false" aria-controls="projects-window"><img class="v-up" src="assets/icons/projects.png" alt="Projects" width="64" height="32"><img class="v-down" src="assets/icons/projects-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/projects-active.png" alt="" width="64" height="32"></button>
+      <a class="tb-btn" href="resume.html"><img class="v-up" src="assets/icons/resume.png" alt="Resume" width="64" height="32"><img class="v-down" src="assets/icons/resume-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/resume-active.png" alt="" width="64" height="32"></a>
+      <a class="tb-btn" href="contact.html"><img class="v-up" src="assets/icons/contact.png" alt="Contact" width="64" height="32"><img class="v-down" src="assets/icons/contact-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/contact-active.png" alt="" width="64" height="32"></a>
+    </div>
+    <div class="tray">
+      <canvas class="clock" width="38" height="7" aria-hidden="true"></canvas>
+      <time class="sr-only" data-clock-text></time>
+    </div>
+  </nav>
+
+  <script src="js/projects.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
