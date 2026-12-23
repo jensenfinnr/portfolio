@@ -6,7 +6,8 @@
    ========================================================= */
 
 :root {
-  --u: 1px;
+  --u: 1px;   /* windows */
+  --tu: 1.25px; /* taskbar, a little bigger */
 
   /* Windows 98 greys */
   --face: #c0c0c0;
@@ -18,6 +19,7 @@
   /* Cobalt twist (title bars, selection) */
   --cobalt: #0a32a8;
   --cobalt-hi: #3a78e8;
+  --cobalt-ink: #0b1f73;
 
   /* Editorial */
   --ink: #0e1633;
@@ -26,11 +28,12 @@
   --rule: rgba(14, 22, 51, 0.16);
   --sky: #78a3cf;
 
-  --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --serif: "Playfair Display", "Bodoni 72", Didot, Georgia, serif;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pixel: "Pixelify Sans", Tahoma, Verdana, sans-serif;
   --chrome: Tahoma, "Microsoft Sans Serif", "MS Sans Serif", Geneva, Verdana, sans-serif;
 
-  --tb-h: calc(40 * var(--u) + env(safe-area-inset-bottom, 0px));
+  --tb-h: calc(40 * var(--tu) + env(safe-area-inset-bottom, 0px));
 
   /* Win98 bevels */
   --raised:
@@ -55,9 +58,9 @@
     inset calc(2 * var(--u)) calc(2 * var(--u)) var(--dark);
 }
 
-@media (min-width: 380px) { :root { --u: 1.25px; } }
-@media (min-width: 700px) and (min-height: 520px) { :root { --u: 1.5px; } }
-@media (min-width: 1800px) and (min-height: 1000px) { :root { --u: 2px; } }
+@media (min-width: 380px) { :root { --u: 1.25px; --tu: 1.4px; } }
+@media (min-width: 700px) and (min-height: 520px) { :root { --u: 1.5px; --tu: 2px; } }
+@media (min-width: 1800px) and (min-height: 1000px) { :root { --u: 2px; --tu: 2.5px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -105,25 +108,46 @@ body {
 .headline {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-size: min(22vw, 15dvh, 10.5rem);
+  font-weight: 500;
+  font-size: min(21vw, 15dvh, 10.5rem);
   line-height: 1;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.005em;
   color: var(--warm);
   text-shadow: 0 0 0.5em rgba(16, 48, 128, 0.18);
 }
 
+/* The car is a sprite sheet: 30 frames in a 6 x 5 grid. Two stepped
+   animations walk across the columns and down the rows together, so
+   pausing them freezes the car mid-spin and hovering picks up where
+   it left off. */
 .car {
   display: block;
-  width: min(100vw, 1180px, 140dvh);
-  height: auto;
-  margin-top: max(-1.5dvh, -12px);
+  width: min(100vw, 1180px, 120dvh);
+  aspect-ratio: 1284 / 418;
+  margin-top: clamp(20px, 5dvh, 64px);
+  background: url("../assets/car-spin.gif") center / 100% 100% no-repeat;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .car {
+    background: url("../assets/car-sprite.png") 0 0 / 600% 500% no-repeat;
+    animation: car-col 0.24s steps(6) infinite, car-row 1.2s steps(5) infinite;
+    animation-play-state: paused;
+  }
+  .car:hover { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: none), (prefers-reduced-motion: reduce) and (pointer: coarse) {
+  .car { background-image: url("../assets/car-still.png"); }
+}
+
+@keyframes car-col { from { background-position-x: 0%; } to { background-position-x: 120%; } }
+@keyframes car-row { from { background-position-y: 0%; } to { background-position-y: 125%; } }
 
 /* ---------- Taskbar ---------- */
 
 .taskbar {
+  --u: var(--tu);
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 50;
@@ -440,8 +464,7 @@ body {
 .entry__when { font-variant-numeric: tabular-nums; color: rgba(14, 22, 51, 0.62); }
 .entry__where { margin: 0.1rem 0 0; color: rgba(14, 22, 51, 0.72); }
 
-.contact-list { margin: 0; }
-.contact-list dd { margin: 0; font-size: 1.125rem; }
+
 
 .actions {
   display: flex;
@@ -478,5 +501,139 @@ body {
 .btn98:focus { outline: none; }
 .btn98:focus-visible { outline: var(--u) dotted var(--dark); outline-offset: calc(-4 * var(--u)); }
 
-.contact-list { margin-top: 2.5rem; }
-.contact-list .row:first-child { border-top-color: var(--ink); }
+/* Contact details: one shared grid so labels and values line up
+   tightly, set in the pixel face */
+.contact-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 2.25rem 0 0;
+  font-family: var(--pixel);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.contact-list dt,
+.contact-list dd {
+  margin: 0;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-list dt:first-of-type,
+.contact-list dd:first-of-type { border-top-color: var(--ink); }
+
+.contact-list dt { padding-right: 1.5rem; color: rgba(14, 22, 51, 0.62); }
+.contact-list dd { overflow-wrap: anywhere; }
+
+.win--dialog .page { padding: clamp(24px, 5vw, 48px) clamp(18px, 4.5vw, 44px) clamp(28px, 5vw, 48px); }
+.win--dialog .actions { margin-top: 1.75rem; }
+
+/* ---------- Idle helper ---------- */
+
+.idle {
+  --u: var(--tu); /* same pixel size as the taskbar */
+  position: fixed;
+  z-index: 60;
+  right: calc(8 * var(--u));
+  bottom: calc(var(--tb-h) + 6 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: min(calc(150 * var(--u)), 86vw);
+  font-family: var(--pixel);
+  font-size: calc(8 * var(--u));
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.idle[hidden] { display: none; }
+
+/* Pixel speech box: a 1-pixel outline drawn on each side with the
+   corner pixels left out, which gives the stepped pixel corners. */
+.idle__balloon {
+  position: relative;
+  width: calc(100% - 2 * var(--u));
+  margin: var(--u);
+  padding: calc(6 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u));
+  background: var(--warm);
+  box-shadow:
+    0 calc(-1 * var(--u)) 0 0 var(--cobalt-ink),
+    0 var(--u) 0 0 var(--cobalt-ink),
+    calc(-1 * var(--u)) 0 0 0 var(--cobalt-ink),
+    var(--u) 0 0 0 var(--cobalt-ink);
+}
+
+/* Pixel tail pointing down at the smiley */
+.idle__balloon::after {
+  content: "";
+  position: absolute;
+  right: calc(14 * var(--u));
+  bottom: calc(-6 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1f73' d='M0 0h1v1H0zM5 0h1v6H5zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4z'/%3E%3Cpath fill='%23fff7ea' d='M1 0h4v1H1zM2 1h3v1H2zM3 2h2v1H3zM4 3h1v1H4z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.idle__close {
+  position: absolute;
+  top: calc(3 * var(--u));
+  right: calc(3 * var(--u));
+}
+
+.idle__text { margin: 0 calc(18 * var(--u)) calc(6 * var(--u)) 0; }
+
+.idle__opts { list-style: none; margin: 0; padding: 0; }
+.idle__opts li + li { margin-top: calc(4 * var(--u)); }
+
+.idle__opt {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--u));
+  width: 100%;
+  padding: calc(2 * var(--u)) calc(3 * var(--u));
+  border: 0;
+  background: none;
+  color: var(--dark);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.idle__opt::before {
+  content: "";
+  flex: none;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  background: var(--cobalt);
+  box-shadow: var(--u) var(--u) 0 var(--cobalt-hi);
+}
+
+.idle__opt:hover span,
+.idle__opt:focus-visible span { background: var(--cobalt); color: var(--white); }
+.idle__opt:focus { outline: none; }
+.idle__opt:focus-visible span { outline: var(--u) dotted var(--cobalt-ink); }
+
+.idle__buddy {
+  display: block;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  margin: calc(8 * var(--u)) calc(6 * var(--u)) 0 0;
+  shape-rendering: crispEdges;
+  animation: buddy-bob 1.6s steps(2) infinite;
+}
+
+.idle__buddy .lids { opacity: 0; animation: buddy-blink 4s steps(1) infinite; }
+.idle__buddy .eyes { animation: buddy-eyes 4s steps(1) infinite; }
+
+@keyframes buddy-bob { 0% { transform: translateY(0); } 50% { transform: translateY(calc(-2 * var(--u))); } }
+@keyframes buddy-blink { 0%, 92% { opacity: 0; } 94%, 98% { opacity: 1; } }
+@keyframes buddy-eyes { 0%, 92% { opacity: 1; } 94%, 98% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .idle__buddy, .idle__buddy .lids, .idle__buddy .eyes { animation: none; }
+}
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 2rem; }
+.skills h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.skills ul { padding-left: 1.1rem; }

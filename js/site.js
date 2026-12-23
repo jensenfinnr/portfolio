@@ -212,6 +212,99 @@
     window.addEventListener("resize", clampIntoView);
   }
 
+  window.Portfolio = { openProjects: function () { if (toggle) openWindow(); } };
+
+  /* ---------------------------------------------------------
+     Idle helper — appears after 2 minutes without a click
+     --------------------------------------------------------- */
+  var IDLE_MS = 2 * 60 * 1000;
+  var idle = null;
+  var idleTimer;
+  var idleDone = false;
+
+  // Original pixel smiley, 16 x 16. K cobalt outline, Y face, W shine,
+  // O shade, B a little sky-blue reflection.
+  var BUDDY = [
+    ".....KKKKKK.....",
+    "...KKYYYYYYKK...",
+    "..KYYWWYYYYYYK..",
+    ".KYWWYYYYYYYYYK.",
+    ".KYWYYYYYYYYYYK.",
+    "KYYYYYYYYYYYYYOK",
+    "KYYYYYYYYYYYYYOK",
+    "KYYYYYYYYYYYYYOK",
+    "KYYYYYYYYYYYYYOK",
+    "KYYKYYYYYYYYKYOK",
+    "KYYYKYYYYYYKYYOK",
+    ".KYYYKKKKKKYYOBK",
+    ".KYYYYYYYYYYYOBK",
+    "..KYYYYYYYYOOBK.",
+    "...KKBBBBBBKK...",
+    ".....KKKKKK....."
+  ];
+  var BUDDY_COLORS = { K: "#0b1f73", Y: "#ffd23f", W: "#fff7ea", O: "#f2b33d", B: "#3a78e8" };
+
+  function buddySvg() {
+    var rects = "";
+    BUDDY.forEach(function (row, y) {
+      row.split("").forEach(function (c, x) {
+        if (BUDDY_COLORS[c]) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + BUDDY_COLORS[c] + '"/>';
+      });
+    });
+    var eyes = '<g class="eyes" fill="#0b1f73"><rect x="5" y="4" width="1" height="3"/><rect x="10" y="4" width="1" height="3"/></g>';
+    var lids = '<g class="lids" fill="#0b1f73"><rect x="4" y="6" width="3" height="1"/><rect x="9" y="6" width="3" height="1"/></g>';
+    return '<svg class="idle__buddy" viewBox="0 0 16 16" aria-hidden="true">' + rects + eyes + lids + "</svg>";
+  }
+
+  function buildIdle() {
+    idle = document.createElement("div");
+    idle.className = "idle";
+    idle.hidden = true;
+    idle.setAttribute("role", "dialog");
+    idle.setAttribute("aria-labelledby", "idle-text");
+    idle.innerHTML =
+      '<div class="idle__balloon">' +
+        '<button type="button" class="win__close idle__close" aria-label="Close">' + CLOSE_SVG + "</button>" +
+        '<p class="idle__text" id="idle-text">Still haven\'t clicked anything?</p>' +
+        '<ul class="idle__opts">' +
+          (toggle ? '<li><button type="button" class="idle__opt" data-idle="projects"><span>Go to projects</span></button></li>' : "") +
+          '<li><a class="idle__opt" href="' + ROOT + 'contact.html"><span>Hire me? \uD83D\uDC40</span></a></li>' +
+        "</ul>" +
+      "</div>" +
+      buddySvg();
+    document.body.appendChild(idle);
+
+    idle.querySelector(".idle__close").addEventListener("click", hideIdle);
+    var go = idle.querySelector('[data-idle="projects"]');
+    if (go) go.addEventListener("click", function () { hideIdle(); openWindow(); });
+  }
+
+  function showIdle() {
+    if (idleDone) return;
+    if (!idle) buildIdle();
+    idle.hidden = false;
+  }
+
+  function hideIdle() {
+    if (idle) idle.hidden = true;
+    idleDone = true; // once per visit to a page
+  }
+
+  function resetIdle(e) {
+    if (idle && !idle.hidden && idle.contains(e.target)) return;
+    if (idle && !idle.hidden) hideIdle();
+    clearTimeout(idleTimer);
+    if (!idleDone) idleTimer = setTimeout(showIdle, IDLE_MS);
+  }
+
+  document.addEventListener("pointerdown", resetIdle, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && idle && !idle.hidden) { hideIdle(); return; }
+    resetIdle(e);
+  }, true);
+  idleTimer = setTimeout(showIdle, IDLE_MS);
+  window.Portfolio.showIdle = function () { idleDone = false; showIdle(); };
+
   /* ---------------------------------------------------------
      Copy-to-clipboard buttons (contact page)
      --------------------------------------------------------- */
