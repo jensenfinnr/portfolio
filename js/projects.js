@@ -7,10 +7,10 @@
           or leave it as "" to keep the slot blank
 
   To add a project: copy one line, change it, and make a matching page
-  in the projects folder (duplicate projects/project-1.html).
+  in the projects folder.
 */
 window.PROJECTS = [
-  { title: "Project 1", href: "projects/project-1.html", icon: "" },
+  { title: "Corvette Restomod – Summer 2026 Internship", href: "projects/corvette-restomod.html", icon: "assets/projects/corvette-icon.png" },
   { title: "Project 2", href: "projects/project-2.html", icon: "" },
   { title: "Project 3", href: "projects/project-3.html", icon: "" },
   { title: "Project 4", href: "projects/project-4.html", icon: "" },

@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-root="">
@@ -41,9 +41,9 @@
   </main>
   <nav class="taskbar" aria-label="Main">
     <div class="tb-tasks">
-      <button type="button" class="tb-btn" data-projects-toggle aria-expanded="false" aria-controls="projects-window"><img class="v-up" src="assets/icons/projects.png" alt="Projects" width="64" height="32"><img class="v-down" src="assets/icons/projects-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/projects-active.png" alt="" width="64" height="32"></button>
-      <a class="tb-btn" href="resume.html"><img class="v-up" src="assets/icons/resume.png" alt="Resume" width="64" height="32"><img class="v-down" src="assets/icons/resume-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/resume-active.png" alt="" width="64" height="32"></a>
-      <a class="tb-btn is-current" href="contact.html" aria-current="page"><img class="v-up" src="assets/icons/contact.png" alt="Contact" width="64" height="32"><img class="v-down" src="assets/icons/contact-pressed.png" alt="" width="64" height="32"><img class="v-on" src="assets/icons/contact-active.png" alt="" width="64" height="32"></a>
+      <button type="button" class="tb-btn tb-btn--projects" data-projects-toggle aria-expanded="false" aria-controls="projects-window"><span class="sr-only">Projects</span></button>
+      <a class="tb-btn tb-btn--resume" href="resume.html"><span class="sr-only">Resume</span></a>
+      <a class="tb-btn tb-btn--contact is-current" href="contact.html" aria-current="page"><span class="sr-only">Contact</span></a>
     </div>
     <div class="tray">
       <canvas class="clock" width="38" height="7" aria-hidden="true"></canvas>

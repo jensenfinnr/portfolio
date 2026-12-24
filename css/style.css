@@ -29,8 +29,7 @@
   --sky: #78a3cf;
 
   --serif: "Playfair Display", "Bodoni 72", Didot, Georgia, serif;
-  --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --pixel: "Pixelify Sans", Tahoma, Verdana, sans-serif;
+    --pixel: "Pixelify Sans", Tahoma, Verdana, sans-serif;
   --chrome: Tahoma, "Microsoft Sans Serif", "MS Sans Serif", Geneva, Verdana, sans-serif;
 
   --tb-h: calc(40 * var(--tu) + env(safe-area-inset-bottom, 0px));
@@ -72,7 +71,7 @@ body {
   overscroll-behavior: none;
   background: var(--sky) url("../assets/clouds.jpg") center / cover no-repeat;
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--chrome);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -113,7 +112,10 @@ body {
   line-height: 1;
   letter-spacing: -0.005em;
   color: var(--warm);
-  text-shadow: 0 0 0.5em rgba(16, 48, 128, 0.18);
+  text-shadow:
+    0 0 0.08em rgba(255, 255, 255, 0.55),
+    0 0 0.3em rgba(255, 255, 255, 0.4),
+    0 0 0.8em rgba(255, 255, 255, 0.3);
 }
 
 /* The car is a sprite sheet: 30 frames in a 6 x 5 grid. Two stepped
@@ -165,42 +167,50 @@ body {
 
 .tb-tasks { display: flex; gap: calc(3 * var(--u)); }
 
+/* Each button's three looks (up, pressed, current) are stacked as
+   background layers. Only the background changes on press, never an
+   element's visibility: iPhone browsers treat a tap that reveals hidden
+   content as a hover and swallow the click. */
 .tb-btn {
   position: relative;
   display: block;
+  flex: none;
   width: calc(64 * var(--u));
   height: calc(32 * var(--u));
   padding: 0;
   border: 0;
-  background: none;
+  background-color: transparent;
+  background-image: var(--b-up), var(--b-down), var(--b-on);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.tb-btn img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-user-drag: none;
-  user-select: none;
+.tb-btn--projects {
+  --b-up: url("../assets/icons/projects.png");
+  --b-down: url("../assets/icons/projects-pressed.png");
+  --b-on: url("../assets/icons/projects-active.png");
+}
+.tb-btn--resume {
+  --b-up: url("../assets/icons/resume.png");
+  --b-down: url("../assets/icons/resume-pressed.png");
+  --b-on: url("../assets/icons/resume-active.png");
+}
+.tb-btn--contact {
+  --b-up: url("../assets/icons/contact.png");
+  --b-down: url("../assets/icons/contact-pressed.png");
+  --b-on: url("../assets/icons/contact-active.png");
 }
 
 @media (min-resolution: 2dppx) {
-  .tb-btn img { image-rendering: pixelated; }
+  .tb-btn { image-rendering: pixelated; }
 }
 
-.tb-btn .v-down,
-.tb-btn .v-on { visibility: hidden; }
-
-.tb-btn:active .v-up,
-.tb-btn:active .v-on { visibility: hidden; }
-.tb-btn:active .v-down { visibility: visible; }
-
-.tb-btn.is-current .v-up,
-.tb-btn[aria-expanded="true"] .v-up { visibility: hidden; }
-.tb-btn.is-current .v-on,
-.tb-btn[aria-expanded="true"] .v-on { visibility: visible; }
+.tb-btn.is-current,
+.tb-btn[aria-expanded="true"] { background-image: var(--b-on); }
+.tb-btn:active { background-image: var(--b-down); }
 
 .tb-btn:focus { outline: none; }
 .tb-btn:focus-visible::after {
@@ -402,9 +412,9 @@ body {
   margin: 0 auto;
   padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 56px) clamp(36px, 6vw, 72px);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-family: var(--chrome);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 .page h1 {
@@ -419,52 +429,52 @@ body {
 
 .page .lede {
   margin: 0.9rem 0 0;
-  font-size: 1.125rem;
+  font-family: var(--pixel);
+  font-size: 1.0625rem;
   line-height: 1.45;
-  color: rgba(14, 22, 51, 0.72);
+  color: rgba(14, 22, 51, 0.7);
 }
 
 .page a { color: var(--cobalt); text-underline-offset: 0.18em; }
 .page a:hover { color: var(--ink); }
 
-/* Swiss rows: label column + content column */
+/* Sections: a rule, a small pixel heading, then the content */
 .row {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 0.25rem 2rem;
-  padding: 1.25rem 0 1.4rem;
+  padding: 1.5rem 0 1.6rem;
   border-top: 1px solid var(--rule);
 }
 
-.page > .row:first-of-type { margin-top: 2.5rem; border-top-color: var(--ink); }
+.page > .row:first-of-type { margin-top: 2.25rem; border-top: 2px solid var(--ink); }
 
-.row h2,
-.row-label {
-  margin: 0;
-  font-size: 0.875rem;
+.row h2 {
+  margin: 0 0 1rem;
+  font-family: var(--pixel);
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.3;
+  color: var(--cobalt);
 }
 
-.row > div > :first-child { margin-top: 0; }
-.row p { margin: 0.4rem 0 0; }
-.row ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
-.row li + li { margin-top: 0.25rem; }
+.row p { margin: 0; }
+.row ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
+.row li { padding-left: 0.2rem; }
+.row li + li { margin-top: 0.3rem; }
+.row li::marker { content: "\25A0  "; color: var(--cobalt); font-size: 0.7em; }
 
-.entry + .entry { margin-top: 1.4rem; }
+.entry + .entry { margin-top: 1.35rem; }
 
-.entry__head {
+.entry h3 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+
+.entry__meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 1rem;
+  margin: 0.15rem 0 0;
+  font-family: var(--pixel);
+  font-size: 0.9375rem;
+  color: rgba(14, 22, 51, 0.62);
 }
-
-.entry h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-.entry__when { font-variant-numeric: tabular-nums; color: rgba(14, 22, 51, 0.62); }
-.entry__where { margin: 0.1rem 0 0; color: rgba(14, 22, 51, 0.72); }
-
-
 
 .actions {
   display: flex;
@@ -472,34 +482,6 @@ body {
   gap: 0.6rem;
   margin-top: 2rem;
 }
-
-@media (max-width: 560px) {
-  .row { grid-template-columns: 1fr; }
-}
-
-/* ---------- Win98 push button ---------- */
-
-.btn98 {
-  display: inline-grid;
-  place-items: center;
-  min-width: calc(75 * var(--u));
-  height: calc(23 * var(--u));
-  padding: 0 calc(12 * var(--u));
-  border: 0;
-  background: var(--face);
-  box-shadow: var(--raised-btn);
-  color: var(--dark);
-  font-family: var(--chrome);
-  font-size: calc(11 * var(--u));
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-font-smoothing: none;
-}
-
-.page a.btn98, .page a.btn98:hover { color: var(--dark); }
-.btn98:active { box-shadow: var(--pressed); padding: var(--u) calc(11 * var(--u)) 0 calc(13 * var(--u)); }
-.btn98:focus { outline: none; }
-.btn98:focus-visible { outline: var(--u) dotted var(--dark); outline-offset: calc(-4 * var(--u)); }
 
 /* Contact details: one shared grid so labels and values line up
    tightly, set in the pixel face */
@@ -634,6 +616,4 @@ body {
   .idle__buddy, .idle__buddy .lids, .idle__buddy .eyes { animation: none; }
 }
 
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 2rem; }
-.skills h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-.skills ul { padding-left: 1.1rem; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2rem; }
