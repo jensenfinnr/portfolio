@@ -113,9 +113,8 @@ body {
   letter-spacing: -0.005em;
   color: var(--warm);
   text-shadow:
-    0 0 0.08em rgba(255, 255, 255, 0.55),
-    0 0 0.3em rgba(255, 255, 255, 0.4),
-    0 0 0.8em rgba(255, 255, 255, 0.3);
+    0 0 0.06em rgba(255, 255, 255, 0.35),
+    0 0 0.4em rgba(255, 255, 255, 0.18);
 }
 
 /* The car is a sprite sheet: 30 frames in a 6 x 5 grid. Two stepped

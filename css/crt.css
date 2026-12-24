@@ -98,7 +98,8 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.5px;
-  margin: 14px;
+  max-width: 1240px;
+  margin: 18px auto;
   background: var(--g);
   border: 1.5px solid var(--g);
   box-shadow: 0 0 12px rgba(124, 255, 1, 0.35), inset 0 0 12px rgba(124, 255, 1, 0.25);
@@ -173,40 +174,14 @@
   text-shadow: 0 0 6px rgba(230, 255, 230, 0.25);
 }
 
-.title-car {
+.panel--car { display: grid; place-items: center; padding: 12px; }
+.panel--car img {
   display: block;
   width: 100%;
-  max-width: 760px;
+  max-width: 620px;
   height: auto;
-  margin: 18px 0 -6px auto;
-  filter: drop-shadow(0 0 6px rgba(124, 255, 1, 0.45));
+  filter: drop-shadow(0 0 6px rgba(124, 255, 1, 0.35));
 }
-
-/* ---------- Wheel / scope ---------- */
-
-.panel--wheel { display: flex; flex-direction: column; }
-
-.scope {
-  position: relative;
-  background: #000;
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 220px;
-  border: 1px solid var(--g-line);
-}
-
-.scope img {
-  width: min(100%, 260px);
-  height: auto;
-  filter: drop-shadow(0 0 5px rgba(124, 255, 1, 0.55));
-}
-
-.scope__corner { position: absolute; width: 16px; height: 16px; border: 0 solid var(--g); box-shadow: var(--glow); }
-.scope__corner--tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
-.scope__corner--tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
-.scope__corner--bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
-.scope__corner--br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
 
 /* equalizer bars */
 .eq {
@@ -286,59 +261,6 @@
 
 .spec--mini { margin-top: 16px; }
 
-/* ---------- Status meters ---------- */
-
-.panel--status { display: flex; flex-direction: column; gap: 18px; }
-
-.meter__label {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-family: var(--pixel);
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  text-shadow: var(--glow);
-}
-
-.segbar { display: flex; gap: 3px; height: 16px; }
-.segbar i {
-  flex: 1;
-  border: 1px solid var(--g-line);
-}
-.segbar i { background: var(--g); box-shadow: 0 0 6px rgba(124, 255, 1, 0.55); animation: seg-on 0.05s steps(1) both; }
-.segbar i:nth-child(n) { animation-delay: calc(var(--i, 0) * 60ms); }
-
-@keyframes seg-on { from { background: transparent; box-shadow: none; } }
-
-.pips { display: flex; gap: 6px; }
-.pips i {
-  width: 16px;
-  height: 16px;
-  background: var(--g);
-  /* pixel diamond */
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  filter: drop-shadow(0 0 4px rgba(124, 255, 1, 0.7));
-}
-
-.timeline { margin-top: auto; }
-.timeline__ticks {
-  height: 20px;
-  border-bottom: 1.5px solid var(--g);
-  background:
-    repeating-linear-gradient(to right, var(--g) 0 1.5px, transparent 1.5px 25%) 0 100% / 100% 100% no-repeat,
-    repeating-linear-gradient(to right, var(--g-dim) 0 1px, transparent 1px 6.25%) 0 100% / 100% 45% no-repeat;
-  filter: drop-shadow(0 0 4px rgba(124, 255, 1, 0.5));
-}
-.timeline__months {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 6px;
-  font-family: var(--pixel);
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  text-shadow: var(--glow);
-}
-
 /* ---------- Section heads ---------- */
 
 .panel--head {
@@ -363,19 +285,33 @@
 
 .head__meta { margin-left: auto; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.05em; }
 
-.panel--text p { margin: 0; color: var(--phos); max-width: 52ch; }
+.panel--text p { margin: 0; color: var(--phos); max-width: 64ch; }
 .panel--text p + p { margin-top: 0.9rem; }
 .note { font-family: var(--pixel); color: var(--g) !important; letter-spacing: 0.04em; }
 
-/* ---------- Photos ---------- */
+/* ---------- Photos ----------
+   A gallery row gives each photo a share of the width equal to its
+   aspect ratio (--r), so every photo in the row ends up the same
+   height with nothing cropped. Phones stack them. */
 
-.shot { padding: 0; overflow: hidden; }
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
+.panel.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  padding: 0;
+  background: var(--g);
 }
+
+.gallery::before { z-index: 3; }
+
+.shot {
+  position: relative;
+  z-index: 21; /* above the scanline overlay: photos show as shot */
+  margin: 0;
+  background: #000;
+}
+
+.shot img { display: block; width: 100%; height: auto; }
 
 .shot figcaption {
   position: absolute;
@@ -391,31 +327,7 @@
   box-shadow: var(--glow);
 }
 
-/* Computers: a slight green CRT tint that clears on hover or click.
-   Phones and tablets show the photos untouched. */
-@media (hover: hover) and (pointer: fine) {
-  .shot { cursor: zoom-in; }
-  .shot img {
-    filter: grayscale(0.55) contrast(1.05);
-    transition: filter 0.35s ease;
-  }
-  .shot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
-      rgb(176, 255, 120);
-    mix-blend-mode: multiply;
-    opacity: 0.7;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-  .shot:hover img, .shot.is-clear img { filter: none; }
-  .shot:hover::after, .shot.is-clear::after { opacity: 0; }
-  .shot::before { z-index: 3; }
-  .shot figcaption { z-index: 2; }
-}
+.hud { z-index: 30; }
 
 /* ---------- Banner + grid ---------- */
 
@@ -442,7 +354,7 @@
 .panel--banner { padding-bottom: 0; }
 .panel--banner img { display: block; width: 100%; height: auto; margin-top: -0.2em; filter: drop-shadow(0 0 4px rgba(124, 255, 1, 0.5)); }
 
-.spec--end { margin-top: auto; padding-top: 18px; }
+.spec--end { margin-top: auto; padding-top: 20px; }
 .panel--text { display: flex; flex-direction: column; }
 
 .eq--tall { flex: 1; height: auto; min-height: 160px; margin-top: 0; gap: 4px; }
@@ -534,28 +446,23 @@
 
 /* ---------- Layout ---------- */
 
-.panel--mini { display: flex; flex-direction: column; }
+.panel--side { display: flex; flex-direction: column; }
 
-@media (min-width: 760px) {
-  .md-4 { grid-column: span 4; }
-  .md-5 { grid-column: span 5; }
-  .md-6 { grid-column: span 6; }
-  .md-7 { grid-column: span 7; }
-  .md-8 { grid-column: span 8; }
+@media (min-width: 900px) {
+  .half { grid-column: span 6; }
+  .wide { grid-column: span 8; }
+  .narrow { grid-column: span 4; }
 
-  /* photos fill their cell when the heights in a row differ */
-  .shot { display: flex; }
-  .shot img { flex: 1; min-height: 100%; object-fit: cover; }
+  .panel--title { padding: 26px 28px 30px; }
+
+  .gallery { flex-direction: row; }
+  .gallery .shot { flex: var(--r) 1 0; min-width: 0; }
+
+  .spec--cols { grid-template-columns: 1fr 1fr; }
+  .spec--cols .spec__row:last-child:nth-child(odd) { grid-column: span 2; }
 }
 
-@media (min-width: 1100px) {
-  .lg-4 { grid-column: span 4; }
-  .lg-5 { grid-column: span 5; }
-  .lg-7 { grid-column: span 7; }
-  .lg-8 { grid-column: span 8; }
-}
-
-@media (max-width: 759px) {
+@media (max-width: 899px) {
   .bento { margin: 8px; }
   .panel { padding: 14px 14px 16px; }
   .hud__wide { display: none; }
@@ -567,12 +474,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crt-fx::after, .eq i, .cursor, .rec, .segbar i { animation: none; }
-}
-
-/* Phones and tablets: photos sit above the scanline overlay so they
-   show exactly as shot. The HUD bars stay on top while scrolling. */
-@media (hover: none), (pointer: coarse) {
-  .hud { z-index: 30; }
-  .shot { z-index: 21; }
+  .crt-fx::after, .eq i, .cursor, .rec { animation: none; }
 }

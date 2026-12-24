@@ -297,12 +297,16 @@
     if (!idleDone) idleTimer = setTimeout(showIdle, IDLE_MS);
   }
 
-  document.addEventListener("pointerdown", resetIdle, true);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && idle && !idle.hidden) { hideIdle(); return; }
-    resetIdle(e);
-  }, true);
-  idleTimer = setTimeout(showIdle, IDLE_MS);
+  // Only the home page gets the helper
+  var isHome = !!document.querySelector(".hero");
+  if (isHome) {
+    document.addEventListener("pointerdown", resetIdle, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && idle && !idle.hidden) { hideIdle(); return; }
+      resetIdle(e);
+    }, true);
+    idleTimer = setTimeout(showIdle, IDLE_MS);
+  }
   window.Portfolio.showIdle = function () { idleDone = false; showIdle(); };
 
   /* ---------------------------------------------------------

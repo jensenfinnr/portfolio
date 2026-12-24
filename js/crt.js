@@ -17,13 +17,4 @@
   var p = 0;
   if (coords) setInterval(function () { p = (p + 1) % places.length; coords.textContent = places[p]; }, 4000);
 
-  // Segmented bars light up one segment at a time
-  Array.prototype.forEach.call(document.querySelectorAll(".segbar i"), function (seg, i) {
-    seg.style.setProperty("--i", i);
-  });
-
-  // On computers, clicking a photo clears its green tint (hover also does)
-  Array.prototype.forEach.call(document.querySelectorAll(".shot"), function (fig) {
-    fig.addEventListener("click", function () { fig.classList.toggle("is-clear"); });
-  });
 })();
