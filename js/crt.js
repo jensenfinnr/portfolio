@@ -17,4 +17,29 @@
   var p = 0;
   if (coords) setInterval(function () { p = (p + 1) % places.length; coords.textContent = places[p]; }, 4000);
 
+  // Computers: click a thumbnail to open it full size
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var viewer = document.createElement("div");
+  viewer.className = "viewer";
+  viewer.hidden = true;
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-label", "Photo");
+  viewer.innerHTML = "<figure><img alt=''><figcaption></figcaption></figure>";
+  document.body.appendChild(viewer);
+  var vImg = viewer.querySelector("img"), vCap = viewer.querySelector("figcaption");
+
+  function closeViewer() { viewer.hidden = true; }
+  viewer.addEventListener("click", closeViewer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeViewer(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".gallery .shot"), function (fig) {
+    fig.addEventListener("click", function () {
+      if (!fine.matches || window.innerWidth < 900) return;
+      var img = fig.querySelector("img");
+      vImg.src = img.currentSrc || img.src;
+      vImg.alt = img.alt;
+      vCap.textContent = fig.querySelector("figcaption").textContent;
+      viewer.hidden = false;
+    });
+  });
 })();

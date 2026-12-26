@@ -616,3 +616,27 @@ body {
 }
 
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2rem; }
+
+/* ---------- Win98 push button ---------- */
+
+.btn98 {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(75 * var(--u));
+  height: calc(23 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised-btn);
+  color: var(--dark);
+  font-family: var(--chrome);
+  font-size: calc(11 * var(--u));
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-font-smoothing: none;
+}
+
+a.btn98, a.btn98:hover, .page a.btn98, .page a.btn98:hover { color: var(--dark); text-decoration: none; }
+.btn98:active { box-shadow: var(--pressed); padding: var(--u) calc(11 * var(--u)) 0 calc(13 * var(--u)); }
+.btn98:focus { outline: none; }
+.btn98:focus-visible { outline: var(--u) dotted var(--dark); outline-offset: calc(-4 * var(--u)); }

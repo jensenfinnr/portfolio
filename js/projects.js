@@ -11,7 +11,7 @@
 */
 window.PROJECTS = [
   { title: "Corvette Restomod – Summer 2026 Internship", href: "projects/corvette-restomod.html", icon: "assets/projects/corvette-icon.png" },
-  { title: "Project 2", href: "projects/project-2.html", icon: "" },
+  { title: "Airfolio – Engineering Project", href: "projects/airfolio.html", icon: "assets/projects/airfolio-icon.png" },
   { title: "Project 3", href: "projects/project-3.html", icon: "" },
   { title: "Project 4", href: "projects/project-4.html", icon: "" },
 ];

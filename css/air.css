@@ -1,0 +1,260 @@
+/* =========================================================
+   Airfolio — home page sky + Windows 98, grey dialog boxes,
+   draggable photo windows, bubbles drifting in the sky.
+   Loaded after style.css.
+   ========================================================= */
+
+.air {
+  --dot: "DotGothic16", "Pixelify Sans", Tahoma, sans-serif;
+  background: var(--sky);
+}
+
+/* The sky is taller than the screen so it can glide to a new spot.
+   --sky-y is set by air.js: it starts where the home page sits and
+   eases up into the sky, then drifts a little as you scroll. */
+.sky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 220dvh;
+  background: url("../assets/clouds.jpg") center / cover no-repeat;
+  transform: translate3d(0, var(--sky-y, -60dvh), 0);
+  will-change: transform;
+}
+
+.air-bubbles {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: calc(100dvh - var(--tb-h));
+  pointer-events: none;
+}
+
+.air-stage {
+  position: fixed;
+  inset: 0 0 var(--tb-h) 0;
+  overflow: hidden;
+}
+
+/* ---------- Main window ---------- */
+
+.win--air {
+  position: absolute;
+  top: 3dvh;
+  bottom: 3dvh;
+  left: 50%;
+  width: min(calc(400 * var(--u)), 92vw);
+  transform: translateX(-72%);
+  z-index: 10;
+}
+
+.air-doc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: calc(2 * var(--u));
+  padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(18 * var(--u));
+  background: var(--face);
+  box-shadow: var(--sunken);
+  color: var(--dark);
+  font-family: var(--dot);
+  font-size: calc(10 * var(--u));
+  line-height: 1.55;
+  -webkit-font-smoothing: none;
+  scrollbar-color: var(--face) #dcdcdc;
+}
+
+.air-doc:focus { outline: none; }
+
+.air-doc::-webkit-scrollbar { width: calc(16 * var(--u)); }
+.air-doc::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--face) 0 25%, var(--white) 0 50%) 0 0 / calc(2 * var(--u)) calc(2 * var(--u));
+}
+.air-doc::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--raised-btn); }
+
+.air-hero { margin-bottom: calc(12 * var(--u)); }
+
+.air-kicker { margin: 0; color: #404040; }
+
+.air-name {
+  margin: calc(2 * var(--u)) 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.air-tag {
+  margin: calc(6 * var(--u)) 0 0;
+  font-size: calc(11 * var(--u));
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Black "screen" for the spinning render */
+.air-screen {
+  display: grid;
+  place-items: center;
+  margin: 0 0 calc(12 * var(--u));
+  padding: calc(8 * var(--u));
+  background: #000;
+  box-shadow: var(--sunken);
+}
+
+.air-screen img { display: block; width: auto; height: min(calc(170 * var(--u)), 40dvh); }
+
+/* Win98 group box */
+.group {
+  margin: 0 0 calc(12 * var(--u));
+  padding: calc(8 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
+  border: 0;
+  box-shadow:
+    inset var(--u) var(--u) var(--shadow),
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white),
+    inset calc(2 * var(--u)) calc(2 * var(--u)) var(--white),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) var(--shadow);
+}
+
+.group legend { padding: 0 calc(3 * var(--u)); background: var(--face); }
+
+.props {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: calc(3 * var(--u)) calc(12 * var(--u));
+  margin: 0;
+}
+
+.props dt { color: #404040; }
+.props dd { margin: 0; }
+
+.air-sec { margin: 0 0 calc(12 * var(--u)); }
+
+.air-sec h3 {
+  margin: 0 0 calc(5 * var(--u));
+  padding: calc(1 * var(--u)) calc(5 * var(--u));
+  background: linear-gradient(90deg, var(--cobalt), var(--cobalt-hi));
+  color: var(--white);
+  font: inherit;
+  font-weight: 400;
+}
+
+.air-sec p { margin: 0 0 calc(6 * var(--u)); }
+
+.points { margin: 0; padding: 0; list-style: none; }
+.points li { position: relative; padding-left: calc(12 * var(--u)); }
+.points li + li { margin-top: calc(5 * var(--u)); }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  background: var(--cobalt);
+  box-shadow: var(--u) var(--u) 0 var(--cobalt-hi);
+}
+.points b { font-weight: 400; color: var(--cobalt); }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: calc(4 * var(--u)) 0 calc(4 * var(--u)) calc(22 * var(--u));
+  border-bottom: var(--u) solid var(--shadow);
+  box-shadow: 0 var(--u) 0 var(--white);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: calc(4 * var(--u));
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  display: grid;
+  place-items: center;
+  background: var(--face);
+  box-shadow: var(--raised-btn);
+  font-size: calc(9 * var(--u));
+}
+.steps li span { display: block; }
+.steps .btn98 { margin: calc(4 * var(--u)) calc(4 * var(--u)) 0 0; }
+
+.btn98--sm {
+  min-width: 0;
+  height: calc(19 * var(--u));
+  padding: 0 calc(7 * var(--u));
+  font-family: var(--dot);
+  font-size: calc(9 * var(--u));
+}
+.btn98--sm:active { padding: var(--u) calc(6 * var(--u)) 0 calc(8 * var(--u)); }
+
+.air-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(14 * var(--u));
+}
+.air-end .btn98 { font-family: var(--dot); font-size: calc(10 * var(--u)); }
+
+.air-status {
+  padding: var(--u) calc(8 * var(--u));
+  box-shadow: inset var(--u) var(--u) var(--shadow), inset calc(-1 * var(--u)) calc(-1 * var(--u)) var(--white);
+}
+
+/* Inline photos are for phones; computers get the photo windows */
+.m-shot { margin: 0 0 calc(12 * var(--u)); }
+.m-shot img { display: block; width: 100%; height: auto; box-shadow: var(--sunken); padding: calc(2 * var(--u)); background: var(--face); }
+.m-shot figcaption { margin-top: calc(3 * var(--u)); color: #404040; font-size: calc(9 * var(--u)); }
+.m-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); }
+
+/* ---------- Photo windows ---------- */
+
+.win--photo {
+  position: absolute;
+  z-index: 20;
+  width: var(--w, calc(150 * var(--u)));
+  font-family: var(--dot);
+}
+
+.win--photo[hidden] { display: none; }
+.win--photo .win__bar { cursor: move; touch-action: none; font-weight: 400; }
+.win--photo.is-active { z-index: 30; }
+.win--photo:not(.is-active) .win__bar { background: linear-gradient(90deg, #808080, #b5b5b5); }
+
+.photo-body {
+  margin-top: calc(2 * var(--u));
+  padding: calc(3 * var(--u));
+  background: var(--face);
+  box-shadow: var(--sunken);
+}
+
+.photo-body img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+
+/* windows pop open one after another */
+.air .win--air,
+.air .win--photo.is-intro { animation: win-open 0.28s steps(4) both; }
+.air .win--photo.is-intro { animation-delay: var(--d, 0s); }
+@keyframes win-open { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (min-width: 900px) {
+  .m-shot, .m-pair { display: none; }
+}
+
+@media (max-width: 899px) {
+  .win--air { top: 9dvh; bottom: 8px; width: auto; left: 8px; right: 8px; transform: none; }
+  .air-name { font-size: calc(34 * var(--u)); }
+  .air-doc { font-size: calc(10.5 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air .win--air, .air .win--photo.is-intro { animation: none; }
+}
+
+@media (max-width: 899px) {
+  .win--photo { width: 78vw; max-width: 340px; }
+}
