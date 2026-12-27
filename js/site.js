@@ -123,7 +123,7 @@
       field.innerHTML = '<ul class="proj-cats">' + GROUPS.map(function (g) {
         return '<li><button type="button" class="proj-cat" data-group="' + escapeHtml(g.id) + '">' +
           (g.sprite
-            ? '<span class="proj-cat__icon sprite" data-mode="' + (g.sprite.mode || "loop") + '" style="--sprite:url(\'' +
+            ? '<span class="proj-cat__icon sprite" data-mode="' + (g.sprite.mode || "loop") + '" style="background-image:url(\'' +
               escapeHtml(/^data:/.test(g.sprite.src) ? g.sprite.src : ROOT + g.sprite.src) + '\');--frames:' + g.sprite.frames +
               ";--dur:" + (g.sprite.frames * g.sprite.ms / 1000) + 's"></span>'
             : '<span class="proj-cat__icon">' + iconImg(g.icon) + "</span>") +
@@ -141,8 +141,13 @@
           sp.addEventListener("animationend", function () { sp.classList.remove("play"); });
         }
       });
+      if (!window.matchMedia("(hover: hover)").matches) {
+        field.querySelectorAll(".sprite").forEach(function (sp) {
+          sp.classList.add(sp.getAttribute("data-mode") === "once" ? "play" : "spin");
+        });
+      }
       var first = field.querySelector(".proj-cat");
-      if (first) first.focus({ preventScroll: true });
+      if (first && window.matchMedia("(hover: hover)").matches) first.focus({ preventScroll: true });
       if (placed) settle();
       return;
     }

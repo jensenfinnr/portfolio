@@ -105,10 +105,11 @@
   var bubbles = [];
 
   function makeSprite(R) {
+    // dots first, on their own canvas
     var s = Math.ceil(R * 2 + 4);
-    var cv = document.createElement("canvas");
-    cv.width = cv.height = s;
-    var g = cv.getContext("2d");
+    var dots = document.createElement("canvas");
+    dots.width = dots.height = s;
+    var g = dots.getContext("2d");
     var step = Math.max(3, R / 11);
     for (var y = -R; y <= R; y += step) {
       for (var x = -R; x <= R; x += step) {
@@ -125,6 +126,21 @@
         g.fill();
       }
     }
+    // then a soft white glow behind them, like the "Portfolio" headline
+    var glow = Math.round(R * 0.45);
+    var S = s + glow * 2;
+    var cv = document.createElement("canvas");
+    cv.width = cv.height = S;
+    var c = cv.getContext("2d");
+    var halo = c.createRadialGradient(S / 2, S / 2, R * 0.6, S / 2, S / 2, R + glow);
+    halo.addColorStop(0, "rgba(255,255,255,0)");
+    halo.addColorStop(0.55, "rgba(255,255,255,0.32)");
+    halo.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = halo;
+    c.fillRect(0, 0, S, S);
+    c.shadowColor = "rgba(255,255,255,0.75)";
+    c.shadowBlur = Math.max(4, R * 0.18);
+    c.drawImage(dots, glow, glow);
     return cv;
   }
 

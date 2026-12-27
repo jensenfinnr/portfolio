@@ -376,11 +376,14 @@ body {
 .proj-cat:focus-visible .proj__label { outline: var(--u) dotted var(--warm); outline-offset: calc(-1 * var(--u)); }
 /* Animated category icons: frames sit side by side in one image */
 .sprite {
-  background: var(--sprite) 0 0 / calc(var(--frames) * 100%) 100% no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--frames) * 100%) 100%;
+  background-repeat: no-repeat;
   image-rendering: pixelated;
 }
 .proj-cat:hover .sprite[data-mode="loop"],
-.proj-cat:focus-visible .sprite[data-mode="loop"] { animation: sprite var(--dur) steps(var(--frames)) infinite; }
+.proj-cat:focus-visible .sprite[data-mode="loop"],
+.sprite.spin { animation: sprite var(--dur) steps(var(--frames)) infinite; }
 .sprite.play { animation: sprite var(--dur) steps(var(--frames)) 1; }
 @keyframes sprite {
   from { background-position-x: 0%; }
