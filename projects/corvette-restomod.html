@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Summer Internship 2026: 1954 Corvette — Finn Jensen</title>
+  <title>C1 Restomod — Finn Jensen</title>
   <meta name="description" content="Finn Jensen's summer 2026 internship at Leri Automotive: design and fabrication on a 1954 Chevrolet Corvette restomod.">
   <meta name="theme-color" content="#c0c0c0">
   <link rel="icon" href="../assets/favicon.png">
@@ -11,163 +11,115 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../css/crt.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+  <link rel="stylesheet" href="../css/air.css">
 </head>
-<body data-root="../" class="crt">
-  <main class="crt-screen" id="top">
-    <header class="hud hud--top">
-      <span class="hud__cell"><span class="cursor" aria-hidden="true"></span>FJ://PROJECTS/01</span>
-      <span class="hud__cell hud__wide">SYS v1.954</span>
-      <span class="hud__cell hud__wide">LERI_AUTOMOTIVE.EXE</span>
-      <span class="hud__cell" data-hud-clock>--:--:--</span>
-      <a class="hud__cell hud__btn" href="../index.html">ESC &gt; HOME</a>
-    </header>
+<body data-root="../" class="air">
+  <script type="application/json" id="air-config">{"assets":"assets/projects/corvette/","open":["panel-lit","filler-open","hood-open"],"photos":{
+    "panel-cad":{"file":"panel-cad.jpg","w":110,"alt":"SolidWorks render of the access panel, with callouts for the LED strip recess"},
+    "electronics-bay":{"file":"electronics-bay.jpg","w":115,"alt":"The front electronics bay with the panel removed"},
+    "panel-lit":{"file":"panel-lit.jpg","w":115,"alt":"The access panel installed, its LED channel glowing around the edge"},
+    "panel-closed":{"file":"panel-closed.jpg","w":115,"alt":"The access panel closed and installed on the car"},
+    "filler-cad":{"file":"filler-cad.jpg","w":175,"alt":"SolidWorks exploded view of the filler and tail light assembly"},
+    "filler-open":{"file":"filler-open.jpg","w":165,"alt":"The hidden fuel filler revealed beside the tail light on the finished car"},
+    "hood-open":{"file":"hood-open.jpg","w":135,"alt":"The Corvette on the lift with the hood open, showing the engine"},
+    "interior":{"file":"interior.jpg","w":175,"alt":"The tan leather interior and steering wheel"},
+    "trunk":{"file":"trunk.jpg","w":175,"alt":"The open trunk with tan upholstery"}}}</script>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="air-bubbles" aria-hidden="true"></canvas>
 
-    <div class="bento">
-
-      <!-- Title + car -->
-      <section class="panel panel--title half" aria-labelledby="project-title">
-        <div class="panel__tag"><span>PROJECT №01</span><span class="dim">/// 1954</span></div>
-        <h1 class="crt-title" id="project-title">1954 Corvette</h1>
-        <p class="crt-sub">Summer Internship 2026</p>
-        <p class="crt-lede">Leri Automotive took on a full restomod of a 1954 Chevrolet Corvette. I came in as the design and fabrication intern and worked next to builder John Leri through the build.</p>
-      </section>
-      <div class="panel panel--car half" aria-hidden="true">
-        <img src="../assets/projects/corvette/corvette-dots.png" alt="" width="1200" height="801">
+  <main class="air-stage">
+    <article class="win win--air" aria-labelledby="air-title">
+      <div class="win__bar">
+        <h1 class="win__title" id="air-title">C1 Restomod – Summer 2026 Internship</h1>
+        <a class="win__close" href="../index.html" aria-label="Close and go home"><svg viewBox="0 0 8 7" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z"/></svg></a>
       </div>
 
-      <!-- Spec sheet -->
-      <section class="panel panel--spec" aria-labelledby="spec-title">
-        <div class="panel__tag"><span id="spec-title">SPEC SHEET</span><span class="dim">// 07 FIELDS</span></div>
-        <dl class="spec spec--cols">
-          <div class="spec__row"><dt>// VEHICLE_</dt><dd>1954 Chevrolet Corvette restomod</dd></div>
-          <div class="spec__row"><dt>// SHOP_</dt><dd>Leri Automotive</dd></div>
-          <div class="spec__row"><dt>// ROLE_</dt><dd>Design &amp; fabrication intern</dd></div>
-          <div class="spec__row"><dt>// TERM_</dt><dd>May – August 2026</dd></div>
-          <div class="spec__row"><dt>// MADE_</dt><dd>Electronics access panel with integrated LED channel, brackets</dd></div>
-          <div class="spec__row"><dt>// SOFTWARE_</dt><dd>SolidWorks</dd></div>
-          <div class="spec__row"><dt>// ALSO_</dt><dd>Shot and edited the build film</dd></div>
-        </dl>
-      </section>
+      <div class="air-doc" tabindex="0">
+        <header class="air-hero">
+          <p class="air-kicker">Project 01 / Summer 2026 Internship</p>
+          <h2 class="air-name">C1 Restomod</h2>
+          <p class="air-tag">Leri Automotive took on a full restomod of a 1954 Chevrolet Corvette. I came in as the design and fabrication intern and worked next to builder John Leri through the build.</p>
+        </header>
 
-      <!-- 01 Electronics access panel -->
-      <h2 class="panel panel--head" id="part-1"><span class="head__num">01</span><span>Electronics access panel</span><span class="head__meta dim">CAD + FAB</span></h2>
-
-      <section class="panel panel--text wide" aria-labelledby="part-1">
-        <p>I developed an electronics access panel for the front driver-side quarter of the vehicle, starting with measurements and a cardboard template before creating a dimensioned SolidWorks model. I then fabricated the panel from sheet metal, incorporating a recessed perimeter channel for a 5 mm LED strip.</p>
-        <p>The panel houses the vehicle's front electronics while concealing mounting hardware and maintaining a consistent gap around the LED strip. The design also allows the panel to seal against the body while remaining removable for servicing.</p>
-        <dl class="spec spec--end">
-          <div class="spec__row"><dt>// LIGHT_</dt><dd>Recessed 5 mm LED channel</dd></div>
-          <div class="spec__row"><dt>// MATERIAL_</dt><dd>Sheet metal</dd></div>
-          <div class="spec__row"><dt>// TOOL_</dt><dd>SolidWorks</dd></div>
-        </dl>
-      </section>
-      <section class="panel panel--side narrow" aria-hidden="true">
-        <div class="panel__tag"><span>LED.SYS</span><span class="ok">● ON</span></div>
-        <div class="eq eq--tall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </section>
-
-      <div class="panel gallery">
-        <figure class="shot" style="--r: 0.758">
-          <img src="../assets/projects/corvette/panel-cad.jpg" alt="SolidWorks render of the access panel, with callouts for the LED strip recess" loading="lazy" width="898" height="1184">
-          <figcaption>FIG_01 // CAD</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 0.75">
-          <img src="../assets/projects/corvette/electronics-bay.jpg" alt="The front electronics bay with the panel removed" loading="lazy" width="1050" height="1400">
-          <figcaption>FIG_02 // BAY OPEN</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 0.75">
-          <img src="../assets/projects/corvette/panel-lit.jpg" alt="The access panel installed, its LED channel glowing around the edge" loading="lazy" width="1050" height="1400">
-          <figcaption>FIG_03 // LED CHANNEL ON</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 0.75">
-          <img src="../assets/projects/corvette/panel-closed.jpg" alt="The access panel closed and installed on the car" loading="lazy" width="1050" height="1400">
-          <figcaption>FIG_04 // INSTALLED</figcaption>
-        </figure>
-      </div>
-
-      <!-- 02 Hidden fuel filler -->
-      <h2 class="panel panel--head" id="part-2"><span class="head__num">02</span><span>Hidden fuel filler</span><span class="head__meta dim">CAD</span></h2>
-
-      <section class="panel panel--text wide" aria-labelledby="part-2">
-        <p>The goal was to create a hidden fuel filler that maintained the vehicle's clean exterior design without a visible gas cap. The area behind the rear tail light provided an ideal location for the filler neck.</p>
-        <p>I designed the system in SolidWorks, creating an assembly to position and integrate the filler neck and supporting components behind the tail light. The final assembly concealed the fuel filler while maintaining access for refueling.</p>
-      </section>
-      <section class="panel panel--side narrow" aria-label="Fuel filler details">
-        <div class="panel__tag"><span>FUEL.SYS</span><span class="warn">● HIDDEN</span></div>
-        <div class="gauge" aria-hidden="true">
-          <div class="gauge__scale"><span>F</span><span>½</span><span>E</span></div>
-          <div class="gauge__bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="air-screen air-screen--photo">
+          <img src="../assets/projects/corvette/hero.jpg" alt="Dot-matrix illustration of the 1954 Corvette" width="1100" height="684">
         </div>
-        <dl class="spec">
-          <div class="spec__row"><dt>// CAP_</dt><dd>Not visible</dd></div>
-          <div class="spec__row"><dt>// SPOT_</dt><dd>Behind tail light</dd></div>
-        </dl>
-      </section>
 
-      <div class="panel gallery">
-        <figure class="shot" style="--r: 1.867">
-          <img src="../assets/projects/corvette/filler-cad.jpg" alt="SolidWorks exploded view of the filler and tail light assembly" loading="lazy" width="1374" height="736">
-          <figcaption>FIG_05 // ASSEMBLY</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 1.867">
-          <img src="../assets/projects/corvette/filler-open.jpg" alt="The hidden fuel filler revealed beside the tail light on the finished car" loading="lazy" width="1320" height="707">
-          <figcaption>FIG_06 // FILLER OPEN</figcaption>
-        </figure>
-      </div>
+        <fieldset class="group">
+          <legend>Spec sheet</legend>
+          <dl class="props">
+            <dt>Vehicle</dt><dd>1954 Chevrolet Corvette restomod</dd>
+            <dt>Shop</dt><dd>Leri Automotive</dd>
+            <dt>Role</dt><dd>Automotive design &amp; fabrication intern</dd>
+            <dt>Term</dt><dd>May – August 2026</dd>
+            <dt>Made</dt><dd>Electronics access panel with integrated LED channel, brackets</dd>
+            <dt>Software</dt><dd>SolidWorks</dd>
+            <dt>Also</dt><dd>Shot and edited the build film</dd>
+          </dl>
+        </fieldset>
 
-      <!-- The build -->
-      <h2 class="panel panel--head" id="build"><span class="head__num">//</span><span>The build</span><span class="head__meta dim">LERI AUTOMOTIVE</span></h2>
+        <section class="air-sec">
+          <h3>Electronics access panel</h3>
+          <p>I developed an electronics access panel for the front driver-side quarter of the vehicle, starting with measurements and a cardboard template before creating a dimensioned SolidWorks model. I then fabricated the panel from sheet metal, incorporating a recessed perimeter channel for a 5 mm LED strip.</p>
+          <p>The panel houses the vehicle's front electronics while concealing mounting hardware and maintaining a consistent gap around the LED strip. The design also allows the panel to seal against the body while remaining removable for servicing.</p>
+          <span class="btn-row">
+            <button type="button" class="btn98 btn98--sm" data-open="panel-cad">panel-cad.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="electronics-bay">electronics-bay.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="panel-lit">panel-lit.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="panel-closed">panel-closed.jpg</button>
+          </span>
+        </section>
 
-      <div class="panel gallery">
-        <figure class="shot" style="--r: 0.968">
-          <img src="../assets/projects/corvette/hood-open.jpg" alt="The Corvette on the lift with the hood open, showing the engine" loading="lazy" width="1320" height="1364">
-          <figcaption>FIG_07 // ENGINE BAY</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 1.833">
-          <img src="../assets/projects/corvette/interior.jpg" alt="The tan leather interior and steering wheel" loading="lazy" width="1320" height="720">
-          <figcaption>FIG_08 // INTERIOR</figcaption>
-        </figure>
-        <figure class="shot" style="--r: 1.857">
-          <img src="../assets/projects/corvette/trunk.jpg" alt="The open trunk with tan upholstery" loading="lazy" width="1320" height="711">
-          <figcaption>FIG_09 // TRUNK</figcaption>
-        </figure>
-      </div>
-
-      <!-- Banner -->
-      <div class="panel panel--banner" aria-hidden="true">
-        <span>RESTOMOD</span>
-        <img src="../assets/projects/corvette/grid-tunnel.gif" alt="" width="960" height="200">
-      </div>
-
-      <!-- Film -->
-      <section class="panel panel--film wide" aria-labelledby="film-title">
-        <div class="panel__tag"><span id="film-title">BUILD FILM</span><span class="rec">● REC</span></div>
-        <div class="film">
-          <iframe src="https://www.youtube-nocookie.com/embed/Jm3L-p5H37w" title="1954 Corvette restomod build film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="m-pair">
+          <figure class="m-shot"><img src="../assets/projects/corvette/panel-cad.jpg" alt="SolidWorks render of the access panel, with callouts for the LED strip recess" loading="lazy"><figcaption>panel-cad.jpg</figcaption></figure>
+          <figure class="m-shot"><img src="../assets/projects/corvette/panel-lit.jpg" alt="The access panel installed, its LED channel glowing around the edge" loading="lazy"><figcaption>panel-lit.jpg</figcaption></figure>
+          <figure class="m-shot"><img src="../assets/projects/corvette/electronics-bay.jpg" alt="The front electronics bay with the panel removed" loading="lazy"><figcaption>electronics-bay.jpg</figcaption></figure>
+          <figure class="m-shot"><img src="../assets/projects/corvette/panel-closed.jpg" alt="The access panel closed and installed on the car" loading="lazy"><figcaption>panel-closed.jpg</figcaption></figure>
         </div>
-      </section>
-      <section class="panel panel--credit narrow" aria-label="Film credit">
-        <p class="credit">I filmed and edited the whole build.</p>
-        <dl class="spec spec--mini">
-          <div class="spec__row"><dt>// CAMERA_</dt><dd>Finn Jensen</dd></div>
-          <div class="spec__row"><dt>// EDIT_</dt><dd>Finn Jensen</dd></div>
-        </dl>
-        <a class="crt-btn" href="https://youtu.be/Jm3L-p5H37w" target="_blank" rel="noopener">Watch on YouTube</a>
-        <div class="eq eq--small" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </section>
 
-    </div>
+        <section class="air-sec">
+          <h3>Hidden fuel filler</h3>
+          <p>The goal was to create a hidden fuel filler that maintained the vehicle's clean exterior design without a visible gas cap. The area behind the rear tail light provided an ideal location for the filler neck.</p>
+          <p>I designed the system in SolidWorks, creating an assembly to position and integrate the filler neck and supporting components behind the tail light. The final assembly concealed the fuel filler while maintaining access for refueling.</p>
+          <span class="btn-row">
+            <button type="button" class="btn98 btn98--sm" data-open="filler-cad">filler-cad.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="filler-open">filler-open.jpg</button>
+          </span>
+        </section>
 
-    <footer class="hud hud--bottom">
-      <a class="hud__cell hud__btn" href="mailto:jensenfinnr@gmail.com">jensenfinnr@gmail.com</a>
-      <span class="hud__cell hud__wide">@JENSENFINNR</span>
-      <span class="hud__cell" data-hud-coords>41.12°N 80.09°W // ERIE</span>
-      <a class="hud__cell hud__btn" href="#top">TOP ^</a>
-    </footer>
+        <figure class="m-shot"><img src="../assets/projects/corvette/filler-cad.jpg" alt="SolidWorks exploded view of the filler and tail light assembly" loading="lazy"><figcaption>filler-cad.jpg</figcaption></figure>
+        <figure class="m-shot"><img src="../assets/projects/corvette/filler-open.jpg" alt="The hidden fuel filler revealed beside the tail light on the finished car" loading="lazy"><figcaption>filler-open.jpg</figcaption></figure>
 
-    <div class="crt-fx" aria-hidden="true"></div>
+        <section class="air-sec">
+          <h3>The build</h3>
+          <p>The finished car from Leri Automotive.</p>
+          <span class="btn-row">
+            <button type="button" class="btn98 btn98--sm" data-open="hood-open">hood-open.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="interior">interior.jpg</button>
+            <button type="button" class="btn98 btn98--sm" data-open="trunk">trunk.jpg</button>
+          </span>
+        </section>
+
+        <figure class="m-shot"><img src="../assets/projects/corvette/hood-open.jpg" alt="The Corvette on the lift with the hood open, showing the engine" loading="lazy"><figcaption>hood-open.jpg</figcaption></figure>
+        <figure class="m-shot"><img src="../assets/projects/corvette/interior.jpg" alt="The tan leather interior and steering wheel" loading="lazy"><figcaption>interior.jpg</figcaption></figure>
+        <figure class="m-shot"><img src="../assets/projects/corvette/trunk.jpg" alt="The open trunk with tan upholstery" loading="lazy"><figcaption>trunk.jpg</figcaption></figure>
+
+        <section class="air-sec">
+          <h3>Build film</h3>
+          <p>I filmed and edited the whole build.</p>
+          <div class="air-screen air-screen--video">
+            <iframe src="https://www.youtube-nocookie.com/embed/Jm3L-p5H37w" title="1954 Corvette restomod build film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <span class="btn-row"><a class="btn98 btn98--sm" href="https://youtu.be/Jm3L-p5H37w" target="_blank" rel="noopener">Watch on YouTube</a></span>
+        </section>
+
+        <div class="air-end">
+          <a class="btn98" href="../contact.html">Contact me</a>
+          <span class="air-status">Done</span>
+        </div>
+      </div>
+    </article>
   </main>
 
   <nav class="taskbar" aria-label="Main">
@@ -181,7 +133,7 @@
       <time class="sr-only" data-clock-text></time>
     </div>
   </nav>
-  <script src="../js/crt.js"></script>
+  <script src="../js/air.js"></script>
 
   <script src="../js/projects.js"></script>
   <script src="../js/site.js"></script>

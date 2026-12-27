@@ -100,20 +100,65 @@
     });
   }
 
-  function buildWindow() {
-    var projects = window.PROJECTS || [];
-    var items = projects.map(function (p) {
-      var icon = p.icon
-        ? '<img src="' + escapeHtml(ROOT + p.icon) + '" alt="">'
-        : "";
-      return (
-        '<li><a class="proj" href="' + escapeHtml(ROOT + p.href) + '">' +
-        '<span class="proj__icon">' + icon + "</span>" +
-        '<span class="proj__label">' + escapeHtml(p.title) + "</span>" +
-        "</a></li>"
-      );
-    }).join("");
+  /* The Projects window has three views: the two categories
+     (Engineering, Design) and each category's list. */
+  var GROUPS = window.PROJECT_GROUPS || [];
 
+  function iconImg(src) {
+    if (!src) return "";
+    var url = /^data:/.test(src) ? src : ROOT + src;
+    return '<img src="' + escapeHtml(url) + '" alt="">';
+  }
+
+  function renderView(id) {
+    var field = win.querySelector(".field");
+    var title = win.querySelector(".win__title");
+    var status = win.querySelector(".statusbar span");
+    var back = win.querySelector(".proj-back");
+    var group = GROUPS.filter(function (g) { return g.id === id; })[0];
+
+    if (!group) {
+      title.textContent = "Projects";
+      back.hidden = true;
+      field.innerHTML = '<ul class="proj-cats">' + GROUPS.map(function (g) {
+        return '<li><button type="button" class="proj-cat" data-group="' + escapeHtml(g.id) + '">' +
+          '<span class="proj-cat__icon">' + iconImg(g.icon) + "</span>" +
+          '<span class="proj__label">' + escapeHtml(g.name) + "</span></button></li>";
+      }).join("") + "</ul>";
+      status.textContent = GROUPS.length + " object(s)";
+      Array.prototype.forEach.call(field.querySelectorAll(".proj-cat"), function (btn) {
+        btn.addEventListener("click", function () { renderView(btn.getAttribute("data-group")); });
+      });
+      var first = field.querySelector(".proj-cat");
+      if (first) first.focus({ preventScroll: true });
+      if (placed) settle();
+      return;
+    }
+
+    title.textContent = group.name;
+    back.hidden = false;
+    var items = group.items || [];
+    field.innerHTML = items.length ? '<ul class="proj-list">' + items.map(function (p) {
+      var inner =
+        '<span class="proj__icon">' + iconImg(p.icon) + "</span>" +
+        '<span class="proj__text"><span class="proj__label">' + escapeHtml(p.title) + "</span>" +
+        (p.subtitle ? '<span class="proj__sub">' + escapeHtml(p.subtitle) + "</span>" : "") + "</span>";
+      return p.href
+        ? '<li><a class="proj" href="' + escapeHtml(ROOT + p.href) + '">' + inner + "</a></li>"
+        : '<li><div class="proj proj--soon" aria-disabled="true">' + inner + "</div></li>";
+    }).join("") + "</ul>" : '<p class="proj-empty">Nothing here yet.</p>';
+    status.textContent = items.length + " object(s)";
+    var firstLink = field.querySelector("a.proj") || back;
+    firstLink.focus({ preventScroll: true });
+    settle();
+  }
+
+  // Keep the window centered as its size changes, unless it was dragged
+  function settle() {
+    if (win.getAttribute("data-moved")) clampIntoView(); else centerWindow();
+  }
+
+  function buildWindow() {
     win = document.createElement("section");
     win.className = "win win--popup";
     win.id = "projects-window";
@@ -125,15 +170,13 @@
         '<h2 class="win__title" id="projects-window-title">Projects</h2>' +
         '<button type="button" class="win__close" aria-label="Close Projects">' + CLOSE_SVG + "</button>" +
       "</div>" +
-      '<div class="field">' +
-        (items
-          ? '<ul class="proj-list">' + items + "</ul>"
-          : '<p class="proj-empty">No projects yet. Add them in js/projects.js.</p>') +
-      "</div>" +
-      '<div class="statusbar"><span>' + projects.length + " object(s)</span></div>";
+      '<div class="proj-toolbar"><button type="button" class="btn98 btn98--tool proj-back" hidden>&larr; Back</button></div>' +
+      '<div class="field"></div>' +
+      '<div class="statusbar"><span></span></div>';
 
     document.body.appendChild(win);
     win.querySelector(".win__close").addEventListener("click", closeWindow);
+    win.querySelector(".proj-back").addEventListener("click", function () { renderView(null); });
     makeDraggable(win, win.querySelector(".win__bar"));
   }
 
@@ -160,11 +203,10 @@
   function openWindow() {
     if (!win) buildWindow();
     win.hidden = false;
+    renderView(null);
     if (!placed) { centerWindow(); placed = true; }
     clampIntoView();
     toggle.setAttribute("aria-expanded", "true");
-    var first = win.querySelector(".proj") || win.querySelector(".win__close");
-    if (first) first.focus({ preventScroll: true });
   }
 
   function closeWindow() {
@@ -180,6 +222,7 @@
     handle.addEventListener("pointerdown", function (e) {
       if (e.target.closest(".win__close") || e.button !== 0) return;
       dragging = true;
+      el.setAttribute("data-moved", "1");
       startX = e.clientX; startY = e.clientY;
       originX = el.offsetLeft; originY = el.offsetTop;
       handle.setPointerCapture(e.pointerId);
@@ -299,6 +342,20 @@
 
   // Only the home page gets the helper
   var isHome = !!document.querySelector(".hero");
+
+  // Home fade-in after returning (class set early in the page head)
+  if (isHome) {
+    var root = document.documentElement;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("is-in"); }); });
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      root.classList.remove("is-in");
+      root.classList.add("returning");
+      var h = document.querySelector(".headline");
+      h.style.animation = "none"; void h.offsetWidth; h.style.animation = "";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("is-in"); }); });
+    });
+  }
   if (isHome) {
     document.addEventListener("pointerdown", resetIdle, true);
     document.addEventListener("keydown", function (e) {

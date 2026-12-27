@@ -74,6 +74,7 @@
     e.preventDefault();
     leaving = true;
     document.body.classList.add("is-leaving");
+    try { sessionStorage.setItem("fj-return", "1"); } catch (err) {}
     animateMix(0, 950, function () { location.href = a.href; });
   });
 
@@ -127,16 +128,67 @@
     return cv;
   }
 
+  function newBubble(atBottom) {
+    var small = bubBox.w < 900;
+    var R = (small ? 18 : 26) + Math.random() * (small ? 22 : 44);
+    return {
+      x: Math.random() * bubBox.w,
+      y: atBottom ? bubBox.h + R * 2 : Math.random() * bubBox.h,
+      R: R, vy: 8 + Math.random() * 10, ph: Math.random() * 6.28,
+      ox: 0, oy: 0, vx: 0, vyo: 0, sp: makeSprite(R)
+    };
+  }
+
   function seedBubbles() {
     bubbles = [];
-    var small = bubBox.w < 900;
-    var n = small ? 4 : 7;
+    var n = bubBox.w < 900 ? 4 : 7;
+    for (var i = 0; i < n; i++) bubbles.push(newBubble(false));
+  }
+
+  // The cursor nudges bubbles out of its way; clicking one pops it
+  var pointer = { x: -9999, y: -9999 };
+  var pops = [];
+
+  function bubblePos(b) {
+    return { x: b.x + Math.sin(b.ph) * 14 + b.ox, y: b.y + b.oy };
+  }
+
+  window.addEventListener("pointermove", function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  document.addEventListener("pointerleave", function () { pointer.x = pointer.y = -9999; });
+
+  function bubbleAt(x, y) {
+    for (var i = bubbles.length - 1; i >= 0; i--) {
+      var p = bubblePos(bubbles[i]);
+      var dx = x - p.x, dy = y - p.y;
+      if (dx * dx + dy * dy < bubbles[i].R * bubbles[i].R) return i;
+    }
+    return -1;
+  }
+
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.target !== stage) return;            // only open sky, not windows
+    var i = bubbleAt(e.clientX, e.clientY);
+    if (i < 0) return;
+    var b = bubbles[i], p = bubblePos(b);
+    pops.push({ x: p.x, y: p.y, R: b.R, t: 0 });
+    bubbles[i] = newBubble(true);
+    if (reduce) tickBubbles(0);
+  });
+
+  stage.addEventListener("pointermove", function (e) {
+    stage.style.cursor = e.target === stage && bubbleAt(e.clientX, e.clientY) > -1 ? "pointer" : "";
+  });
+
+  function drawPop(p) {
+    var k = p.t / 0.4;                          // 0..1 over 0.4s
+    var r = p.R * (1 + k * 0.7);
+    var n = 18;
+    bubctx.fillStyle = "rgba(255,255,255," + (1 - k).toFixed(3) + ")";
     for (var i = 0; i < n; i++) {
-      var R = (small ? 18 : 26) + Math.random() * (small ? 22 : 44);
-      bubbles.push({
-        x: Math.random() * bubBox.w, y: Math.random() * bubBox.h, R: R,
-        vy: 8 + Math.random() * 10, ph: Math.random() * 6.28, sp: makeSprite(R)
-      });
+      var a = (i / n) * Math.PI * 2;
+      bubctx.beginPath();
+      bubctx.arc(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, Math.max(0.5, 3 * (1 - k)), 0, Math.PI * 2);
+      bubctx.fill();
     }
   }
 
@@ -149,10 +201,23 @@
       if (!reduce) {
         b.y -= b.vy * dt;
         b.ph += dt * 0.6;
-        if (b.y < -b.R * 2) { b.y = bubBox.h + b.R * 2; b.x = Math.random() * bubBox.w; }
+        if (b.y < -b.R * 2) { var nb = newBubble(true); for (var k in nb) b[k] = nb[k]; }
+        // push away from the cursor, then spring back
+        var p = bubblePos(b);
+        var dx = p.x - pointer.x, dy = p.y - pointer.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1, reach = b.R + 90;
+        if (d < reach) {
+          var f = (1 - d / reach) * 1400 * dt;
+          b.vx += (dx / d) * f; b.vyo += (dy / d) * f;
+        }
+        b.vx += -b.ox * 6 * dt; b.vyo += -b.oy * 6 * dt;
+        b.vx *= 0.9; b.vyo *= 0.9;
+        b.ox += b.vx * dt * 10; b.oy += b.vyo * dt * 10;
       }
-      bubctx.drawImage(b.sp, b.x + Math.sin(b.ph) * 14 - b.sp.width / 2, b.y - b.sp.height / 2);
+      var q = bubblePos(b);
+      bubctx.drawImage(b.sp, q.x - b.sp.width / 2, q.y - b.sp.height / 2);
     });
+    pops = pops.filter(function (p) { p.t += reduce ? 0.4 : dt; if (p.t < 0.4) drawPop(p); return p.t < 0.4; });
     if (!reduce && !document.hidden) requestAnimationFrame(tickBubbles);
   }
 

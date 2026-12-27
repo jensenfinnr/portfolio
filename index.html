@@ -11,6 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Coming back from another page: fade the headline and car in
+    try {
+      var r = document.referrer, back = sessionStorage.getItem("fj-return");
+      if (back || (r && new URL(r).host === location.host && !/\/(index\.html)?$/.test(new URL(r).pathname))) document.documentElement.classList.add("returning");
+      sessionStorage.removeItem("fj-return");
+    } catch (e) {}
+  </script>
 </head>
 <body data-root="">
   <main class="stage">
