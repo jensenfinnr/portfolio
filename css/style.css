@@ -374,7 +374,18 @@ body {
 .proj-cat:focus-visible .proj__label { background: var(--cobalt); color: var(--white); }
 .proj-cat:focus { outline: none; }
 .proj-cat:focus-visible .proj__label { outline: var(--u) dotted var(--warm); outline-offset: calc(-1 * var(--u)); }
-.proj-cat:hover .proj-cat__icon img { filter: brightness(0.85) sepia(0.4) hue-rotate(185deg) saturate(2); }
+/* Animated category icons: frames sit side by side in one image */
+.sprite {
+  background: var(--sprite) 0 0 / calc(var(--frames) * 100%) 100% no-repeat;
+  image-rendering: pixelated;
+}
+.proj-cat:hover .sprite[data-mode="loop"],
+.proj-cat:focus-visible .sprite[data-mode="loop"] { animation: sprite var(--dur) steps(var(--frames)) infinite; }
+.sprite.play { animation: sprite var(--dur) steps(var(--frames)) 1; }
+@keyframes sprite {
+  from { background-position-x: 0%; }
+  to { background-position-x: calc(100% * var(--frames) / (var(--frames) - 1)); }
+}
 
 /* List view */
 .proj-list {
@@ -702,4 +713,44 @@ html.returning.is-in .car { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html.returning .headline { animation: none; }
   html.returning .car { opacity: 1; transition: none; }
+}
+
+/* ---------- Photo windows ---------- */
+
+.win--photo {
+  position: absolute;
+  z-index: 20;
+  width: var(--w, calc(150 * var(--u)));
+  font-family: var(--dot);
+}
+
+.win--photo[hidden] { display: none; }
+.win--photo .win__bar { cursor: move; touch-action: none; font-weight: 400; }
+.win--photo.is-active { z-index: 30; }
+.win--photo:not(.is-active) .win__bar { background: linear-gradient(90deg, #808080, #b5b5b5); }
+
+.photo-body {
+  margin-top: calc(2 * var(--u));
+  padding: calc(3 * var(--u));
+  background: var(--face);
+  box-shadow: var(--sunken);
+}
+
+.photo-body img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+
+.win--photo.is-intro { animation: photo-open 0.28s steps(4) both; animation-delay: var(--d, 0s); }
+@keyframes photo-open { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .win--photo.is-intro { animation: none; } }
+
+/* Layer for photo windows on ordinary pages (contact) */
+.photo-layer { position: fixed; inset: 0 0 var(--tb-h) 0; z-index: 25; pointer-events: none; }
+.photo-layer .win--photo { pointer-events: auto; }
+
+@media (max-width: 899px) {
+  .photo-layer .win--photo { width: 40vw; max-width: 200px; }
+}
+
+/* Phones: the contact box sits low so the photo windows have room above it */
+@media (max-width: 899px) {
+  .page-contact .stage { place-items: end center; }
 }

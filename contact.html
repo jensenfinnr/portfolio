@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-root="">
+<body data-root="" class="page-contact">
   <main class="stage">
     <article class="win win--dialog" aria-labelledby="win-title">
       <div class="win__bar">
@@ -50,6 +50,20 @@
       <time class="sr-only" data-clock-text></time>
     </div>
   </nav>
+  <script src="js/photos.js"></script>
+  <script>
+    // Photos of me as windows around the contact box
+    (function () {
+      var layer = document.createElement("div");
+      layer.className = "photo-layer";
+      document.body.appendChild(layer);
+      var pw = PhotoWin.create({ layer: layer, base: "assets/me/", photos: {
+        city:   { file: "finn-city.jpg",   w: 130, iw: 720, ih: 960, alt: "Finn on a balcony at night with city towers behind him" },
+        garden: { file: "finn-garden.jpg", w: 130, iw: 720, ih: 960, alt: "Finn standing on a garden path by a glass conservatory" }
+      } });
+      pw.scatter(["city", "garden"], [document.querySelector(".win--dialog")]);
+    })();
+  </script>
 
   <script src="js/projects.js"></script>
   <script src="js/site.js"></script>

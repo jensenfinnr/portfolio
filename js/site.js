@@ -122,12 +122,24 @@
       back.hidden = true;
       field.innerHTML = '<ul class="proj-cats">' + GROUPS.map(function (g) {
         return '<li><button type="button" class="proj-cat" data-group="' + escapeHtml(g.id) + '">' +
-          '<span class="proj-cat__icon">' + iconImg(g.icon) + "</span>" +
+          (g.sprite
+            ? '<span class="proj-cat__icon sprite" data-mode="' + (g.sprite.mode || "loop") + '" style="--sprite:url(\'' +
+              escapeHtml(/^data:/.test(g.sprite.src) ? g.sprite.src : ROOT + g.sprite.src) + '\');--frames:' + g.sprite.frames +
+              ";--dur:" + (g.sprite.frames * g.sprite.ms / 1000) + 's"></span>'
+            : '<span class="proj-cat__icon">' + iconImg(g.icon) + "</span>") +
           '<span class="proj__label">' + escapeHtml(g.name) + "</span></button></li>";
       }).join("") + "</ul>";
       status.textContent = GROUPS.length + " object(s)";
       Array.prototype.forEach.call(field.querySelectorAll(".proj-cat"), function (btn) {
         btn.addEventListener("click", function () { renderView(btn.getAttribute("data-group")); });
+        // "once" icons replay their animation each time the cursor arrives
+        var sp = btn.querySelector('.sprite[data-mode="once"]');
+        if (sp) {
+          btn.addEventListener("mouseenter", function () {
+            sp.classList.remove("play"); void sp.offsetWidth; sp.classList.add("play");
+          });
+          sp.addEventListener("animationend", function () { sp.classList.remove("play"); });
+        }
       });
       var first = field.querySelector(".proj-cat");
       if (first) first.focus({ preventScroll: true });

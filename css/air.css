@@ -212,29 +212,6 @@
 .m-shot figcaption { margin-top: calc(3 * var(--u)); color: #404040; font-size: calc(9 * var(--u)); }
 .m-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); }
 
-/* ---------- Photo windows ---------- */
-
-.win--photo {
-  position: absolute;
-  z-index: 20;
-  width: var(--w, calc(150 * var(--u)));
-  font-family: var(--dot);
-}
-
-.win--photo[hidden] { display: none; }
-.win--photo .win__bar { cursor: move; touch-action: none; font-weight: 400; }
-.win--photo.is-active { z-index: 30; }
-.win--photo:not(.is-active) .win__bar { background: linear-gradient(90deg, #808080, #b5b5b5); }
-
-.photo-body {
-  margin-top: calc(2 * var(--u));
-  padding: calc(3 * var(--u));
-  background: var(--face);
-  box-shadow: var(--sunken);
-}
-
-.photo-body img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
-
 /* windows pop open one after another */
 .air .win--air,
 .air .win--photo.is-intro { animation: win-open 0.28s steps(4) both; }
@@ -269,7 +246,7 @@ body.is-leaving .win--popup { animation: win-close 0.24s steps(4) 0s forwards; }
 }
 
 @media (max-width: 899px) {
-  .win--photo { width: 78vw; max-width: 340px; }
+  .air .win--photo { width: 78vw; max-width: 340px; }
 }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)); margin-top: calc(4 * var(--u)); }

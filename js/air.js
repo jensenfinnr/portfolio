@@ -207,12 +207,12 @@
         var dx = p.x - pointer.x, dy = p.y - pointer.y;
         var d = Math.sqrt(dx * dx + dy * dy) || 1, reach = b.R + 90;
         if (d < reach) {
-          var f = (1 - d / reach) * 1400 * dt;
+          var f = (1 - d / reach) * 520 * dt;
           b.vx += (dx / d) * f; b.vyo += (dy / d) * f;
         }
         b.vx += -b.ox * 6 * dt; b.vyo += -b.oy * 6 * dt;
-        b.vx *= 0.9; b.vyo *= 0.9;
-        b.ox += b.vx * dt * 10; b.oy += b.vyo * dt * 10;
+        b.vx *= 0.93; b.vyo *= 0.93;
+        b.ox += b.vx * dt * 6; b.oy += b.vyo * dt * 6;
       }
       var q = bubblePos(b);
       bubctx.drawImage(b.sp, q.x - b.sp.width / 2, q.y - b.sp.height / 2);
@@ -222,106 +222,21 @@
   }
 
   /* ---------------------------------------------------------
-     Photo windows — draggable, click to bring to front
+     Photo windows (js/photos.js). On computers, up to five open at
+     random spots left and right of the main window, never overlapping,
+     so every visit lays the desk out a little differently.
      --------------------------------------------------------- */
-  var PHOTOS = config.photos;
-  var CLOSE_SVG =
-    '<svg viewBox="0 0 8 7" aria-hidden="true"><path fill="currentColor" d="' +
-    "M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3z" +
-    "M2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z" +
-    '"/></svg>';
+  var photoWin = window.PhotoWin.create({ layer: stage, base: ASSETS, photos: config.photos });
 
-  var wins = {};
-  var zTop = 30;
-
-  function unit() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || 1; }
-
-  function focusWin(el) {
-    Object.keys(wins).forEach(function (k) { wins[k].classList.remove("is-active"); });
-    el.classList.add("is-active");
-    el.style.zIndex = ++zTop;
-  }
-
-  function getWin(id) {
-    if (wins[id]) return wins[id];
-    var p = PHOTOS[id];
-    var src = (window.AIR_DATA && window.AIR_DATA[p.file]) || ASSETS + p.file;
-    var el = document.createElement("section");
-    el.className = "win win--photo";
-    el.hidden = true;
-    el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", p.file);
-    el.style.setProperty("--w", "calc(" + p.w + " * var(--u))");
-    el.innerHTML =
-      '<div class="win__bar"><h2 class="win__title">' + p.file + "</h2>" +
-      '<button type="button" class="win__close" aria-label="Close ' + p.file + '">' + CLOSE_SVG + "</button></div>" +
-      '<div class="photo-body"><img src="' + src + '" alt="' + p.alt + '"></div>';
-    stage.appendChild(el);
-    el.querySelector(".win__close").addEventListener("click", function () { el.hidden = true; });
-    el.addEventListener("pointerdown", function () { focusWin(el); });
-    drag(el, el.querySelector(".win__bar"));
-    wins[id] = el;
-    return el;
-  }
-
-  function place(el, x, y) {
-    var maxX = Math.max(0, stage.clientWidth - el.offsetWidth);
-    var maxY = Math.max(0, stage.clientHeight - el.offsetHeight);
-    el.style.left = clamp(x, 0, maxX) + "px";
-    el.style.top = clamp(y, 0, maxY) + "px";
-  }
-
-  function openWin(id, x, y, delay) {
-    var el = getWin(id);
-    el.hidden = false;
-    if (delay != null) { el.classList.add("is-intro"); el.style.setProperty("--d", delay + "s"); }
-    else el.classList.remove("is-intro");
-    if (x == null) {
-      x = (stage.clientWidth - el.offsetWidth) / 2 + (Math.random() * 60 - 30);
-      y = (stage.clientHeight - el.offsetHeight) / 2 + (Math.random() * 60 - 30);
-    }
-    place(el, typeof x === "function" ? x(el) : x, y);
-    focusWin(el);
-  }
-
-  // Computers: a few photos gather to the left of the main window
   function openDefaults() {
     if (window.innerWidth < 900) return;
-    var main = document.querySelector(".win--air").getBoundingClientRect();
-    var H = stage.clientHeight, u = unit(), pad = 18;
-    var leftRoom = main.left;
-    var ids = config.open || [];
-    var slots = leftRoom > 180 * u ? [
-      [function () { return pad; },                                     0.04],
-      [function (el) { return leftRoom - el.offsetWidth - pad * 0.5; }, 0.24],
-      [function () { return pad * 1.5; },                               0.42]
-    ] : [
-      [function () { return pad; },     0.04],
-      [function () { return pad * 3; }, 0.3]
-    ];
-    ids.slice(0, slots.length).forEach(function (id, i) {
-      openWin(id, slots[i][0], H * slots[i][1], 0.25 + i * 0.08);
-    });
-  }
-
-  function drag(el, handle) {
-    var sx, sy, ox, oy, on = false;
-    handle.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".win__close") || e.button !== 0) return;
-      on = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
-      handle.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    });
-    handle.addEventListener("pointermove", function (e) {
-      if (on) place(el, ox + e.clientX - sx, oy + e.clientY - sy);
-    });
-    function stop() { on = false; }
-    handle.addEventListener("pointerup", stop);
-    handle.addEventListener("pointercancel", stop);
+    var ids = (config.open || []).slice();
+    Object.keys(config.photos).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+    photoWin.scatter(ids.slice(0, 5), [document.querySelector(".win--air")]);
   }
 
   document.querySelectorAll("[data-open]").forEach(function (btn) {
-    btn.addEventListener("click", function () { openWin(btn.getAttribute("data-open")); });
+    btn.addEventListener("click", function () { photoWin.open(btn.getAttribute("data-open")); });
   });
 
   /* ---------------------------------------------------------

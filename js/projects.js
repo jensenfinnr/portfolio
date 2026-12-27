@@ -12,7 +12,8 @@ window.PROJECT_GROUPS = [
   {
     id: "engineering",
     name: "Engineering",
-    icon: "assets/icons/gear.png",
+    icon: "assets/icons/gear-sprite.png",
+    sprite: { src: "assets/icons/gear-sprite.png", frames: 2, ms: 200, mode: "loop" },   // spins while hovered
     items: [
       { title: "C1 Restomod",  subtitle: "Summer 2026 Internship", href: "projects/corvette-restomod.html",     icon: "assets/projects/corvette-icon.png" },
       { title: "Airfolio",     subtitle: "Independent Project",    href: "projects/airfolio.html",              icon: "assets/projects/airfolio-icon.png" },
@@ -23,7 +24,8 @@ window.PROJECT_GROUPS = [
   {
     id: "design",
     name: "Design",
-    icon: "assets/icons/paintbrush.png",
+    icon: "assets/icons/paint-sprite.png",
+    sprite: { src: "assets/icons/paint-sprite.png", frames: 10, ms: 350, mode: "once" }, // plays once per hover
     items: [
       { title: "Design Project 1", subtitle: "Coming soon", href: "", icon: "" },
       { title: "Design Project 2", subtitle: "Coming soon", href: "", icon: "" }
