@@ -349,7 +349,7 @@ body {
 
 .proj__icon {
   flex: none;
-  width: calc(32 * var(--u));
+  width: calc(48 * var(--u));
   height: calc(32 * var(--u));
   outline: var(--u) dotted #a8a8a8;
   outline-offset: calc(-1 * var(--u));

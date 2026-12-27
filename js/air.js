@@ -1,8 +1,11 @@
 (function () {
   "use strict";
 
-  var ROOT = document.body.getAttribute("data-root") || "";
-  var ASSETS = ROOT + "assets/projects/airfolio/";
+  /* Sky project pages (Airfolio, F10, C4).
+     Each page lists its photos in a <script id="air-config"> block. */
+
+  var config = JSON.parse(document.getElementById("air-config").textContent);
+  var ASSETS = (document.body.getAttribute("data-root") || "") + config.assets;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sky = document.querySelector(".sky");
   var doc = document.querySelector(".air-doc");
@@ -11,43 +14,81 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
 
   /* ---------------------------------------------------------
-     Sky: glide from where the home page sits up into the sky,
-     then drift a little further as you scroll
+     Sky. The cloud photo is moved and scaled as one layer.
+     "home" matches the home page exactly (cover, centered), so
+     arriving and leaving both join up with it without a jump.
      --------------------------------------------------------- */
-  var intro = reduce ? 1 : 0;
-  var introStart = null;
+  var IMG_W = 1158, IMG_H = 1836;
 
-  function skyRange() { return Math.max(0, sky.offsetHeight - window.innerHeight); }
-
-  function placeSky() {
-    var r = skyRange();
-    var home = -0.5 * r;     // same spot as the home page
-    var here = -0.2 * r;     // this page's spot, higher up
-    var top = 0;             // where scrolling drifts toward
-    var y = home + (here - home) * ease(intro);
-    y += (top - here) * progress * 0.6;
-    sky.style.setProperty("--sky-y", y.toFixed(1) + "px");
+  function homeState() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var s = Math.max(W / IMG_W, H / IMG_H);
+    return { s: s, x: (W - IMG_W * s) / 2, y: (H - IMG_H * s) / 2 };
   }
 
-  function runIntro(now) {
-    if (introStart === null) introStart = now;
-    intro = clamp((now - introStart) / 1500, 0, 1);
-    placeSky();
-    if (intro < 1) requestAnimationFrame(runIntro);
+  function pageState() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var s = Math.max(W / IMG_W, (H * 2.2) / IMG_H);  // tall enough to travel
+    var range = IMG_H * s - H;
+    var y = -0.2 * range + 0.12 * range * progress;   // higher up, drifts on scroll
+    return { s: s, x: (W - IMG_W * s) / 2, y: y };
   }
 
-  window.AirReplay = function () {
-    intro = 0; introStart = null;
-    doc.scrollTop = 0; progress = 0;
-    document.querySelectorAll(".win--photo").forEach(function (w) { w.hidden = true; });
-    var main = document.querySelector(".win--air");
-    main.style.animation = "none"; void main.offsetWidth; main.style.animation = "";
-    requestAnimationFrame(runIntro);
-    openDefaults();
-  };
+  var mix = reduce ? 1 : 0;        // 0 = home position, 1 = this page's position
 
+  function paint() {
+    var a = homeState(), b = pageState(), t = ease(mix);
+    var s = lerp(a.s, b.s, t), x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t);
+    sky.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+  }
+
+  function animateMix(to, ms, done) {
+    if (reduce) { mix = to; paint(); if (done) done(); return; }
+    var from = mix, start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var k = clamp((now - start) / ms, 0, 1);
+      mix = from + (to - from) * k;
+      paint();
+      if (k < 1) requestAnimationFrame(step); else if (done) done();
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------------------------------------------------
+     Leaving: sweep the sky back to the home position, then go
+     --------------------------------------------------------- */
+  var leaving = false;
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || leaving || e.defaultPrevented) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === "_blank" || a.hasAttribute("download")) return;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:)/.test(href)) return;
+    if (location.protocol !== "file:" && a.origin !== location.origin) return;
+    e.preventDefault();
+    leaving = true;
+    document.body.classList.add("is-leaving");
+    animateMix(0, 950, function () { location.href = a.href; });
+  });
+
+  // Coming back with the browser's back button: start fresh
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    leaving = false;
+    document.body.classList.remove("is-leaving");
+    mix = 0; paint();
+    animateMix(1, 1500);
+  });
+
+  /* ---------------------------------------------------------
+     Halftone bubbles drifting up through the sky
+     --------------------------------------------------------- */
   function sizeCanvas(cv) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = window.innerWidth, h = stage.clientHeight;
@@ -57,9 +98,6 @@
     return { w: w, h: h };
   }
 
-  /* ---------------------------------------------------------
-     Halftone bubbles drifting up through the sky
-     --------------------------------------------------------- */
   var bubCanvas = document.querySelector(".air-bubbles");
   var bubctx = bubCanvas.getContext("2d");
   var bubBox = { w: 0, h: 0 };
@@ -75,9 +113,9 @@
       for (var x = -R; x <= R; x += step) {
         var d = Math.sqrt(x * x + y * y) / R;
         if (d > 1) continue;
-        var rim = Math.pow(d, 5);                              // bright edge
+        var rim = Math.pow(d, 5);
         var hx = x / R + 0.42, hy = y / R + 0.42;
-        var spot = Math.max(0, 1 - Math.sqrt(hx * hx + hy * hy) / 0.32); // highlight
+        var spot = Math.max(0, 1 - Math.sqrt(hx * hx + hy * hy) / 0.32);
         var v = clamp(rim * 0.95 + spot * 0.9 + 0.06, 0, 1);
         if (v < 0.08) continue;
         g.fillStyle = spot > 0.2 ? "rgba(58,120,232,0.85)" : (d > 0.8 ? "rgba(255,255,255,0.9)" : "rgba(214,232,255,0.8)");
@@ -91,9 +129,10 @@
 
   function seedBubbles() {
     bubbles = [];
-    var n = bubBox.w < 900 ? 4 : 7;
+    var small = bubBox.w < 900;
+    var n = small ? 4 : 7;
     for (var i = 0; i < n; i++) {
-      var R = (bubBox.w < 900 ? 18 : 26) + Math.random() * (bubBox.w < 900 ? 22 : 44);
+      var R = (small ? 18 : 26) + Math.random() * (small ? 22 : 44);
       bubbles.push({
         x: Math.random() * bubBox.w, y: Math.random() * bubBox.h, R: R,
         vy: 8 + Math.random() * 10, ph: Math.random() * 6.28, sp: makeSprite(R)
@@ -112,8 +151,7 @@
         b.ph += dt * 0.6;
         if (b.y < -b.R * 2) { b.y = bubBox.h + b.R * 2; b.x = Math.random() * bubBox.w; }
       }
-      var x = b.x + Math.sin(b.ph) * 14;
-      bubctx.drawImage(b.sp, x - b.sp.width / 2, b.y - b.sp.height / 2);
+      bubctx.drawImage(b.sp, b.x + Math.sin(b.ph) * 14 - b.sp.width / 2, b.y - b.sp.height / 2);
     });
     if (!reduce && !document.hidden) requestAnimationFrame(tickBubbles);
   }
@@ -121,18 +159,7 @@
   /* ---------------------------------------------------------
      Photo windows — draggable, click to bring to front
      --------------------------------------------------------- */
-  var PHOTOS = {
-    "product-shot":    { file: "product-shot.jpg",    w: 140, alt: "Airfolio with an Apple Watch in the top" },
-    "airpods-docked":  { file: "airpods-docked.jpg",  w: 132, alt: "Airfolio with AirPods docked in the base" },
-    "airpods-out":     { file: "airpods-out.jpg",     w: 120, alt: "Airfolio with the AirPods taken out" },
-    "in-hand":         { file: "in-hand.jpg",         w: 120, alt: "Airfolio held in one hand, the watch showing a music player" },
-    "cad":             { file: "cad.jpg",             w: 128, alt: "SolidWorks model of Airfolio" },
-    "idea-sketch":     { file: "idea-sketch.jpg",     w: 150, alt: "First idea sketch in a notebook" },
-    "early-sketch":    { file: "early-sketch.jpg",    w: 150, alt: "Early sketch of the shape" },
-    "patent-figures":  { file: "patent-figures.jpg",  w: 140, alt: "Patent drawings of Airfolio from several angles" },
-    "patent-exploded": { file: "patent-exploded.jpg", w: 90,  alt: "Patent drawing, exploded view" }
-  };
-
+  var PHOTOS = config.photos;
   var CLOSE_SVG =
     '<svg viewBox="0 0 8 7" aria-hidden="true"><path fill="currentColor" d="' +
     "M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3z" +
@@ -153,6 +180,7 @@
   function getWin(id) {
     if (wins[id]) return wins[id];
     var p = PHOTOS[id];
+    var src = (window.AIR_DATA && window.AIR_DATA[p.file]) || ASSETS + p.file;
     var el = document.createElement("section");
     el.className = "win win--photo";
     el.hidden = true;
@@ -162,7 +190,7 @@
     el.innerHTML =
       '<div class="win__bar"><h2 class="win__title">' + p.file + "</h2>" +
       '<button type="button" class="win__close" aria-label="Close ' + p.file + '">' + CLOSE_SVG + "</button></div>" +
-      '<div class="photo-body"><img src="' + ((window.AIR_DATA && window.AIR_DATA[p.file]) || ASSETS + p.file) + '" alt="' + p.alt + '"></div>';
+      '<div class="photo-body"><img src="' + src + '" alt="' + p.alt + '"></div>';
     stage.appendChild(el);
     el.querySelector(".win__close").addEventListener("click", function () { el.hidden = true; });
     el.addEventListener("pointerdown", function () { focusWin(el); });
@@ -187,29 +215,28 @@
       x = (stage.clientWidth - el.offsetWidth) / 2 + (Math.random() * 60 - 30);
       y = (stage.clientHeight - el.offsetHeight) / 2 + (Math.random() * 60 - 30);
     }
-    place(el, x, y);
+    place(el, typeof x === "function" ? x(el) : x, y);
     focusWin(el);
   }
 
-  // Computers: scatter a few photos on both sides of the main window
+  // Computers: a few photos gather to the left of the main window
   function openDefaults() {
     if (window.innerWidth < 900) return;
     var main = document.querySelector(".win--air").getBoundingClientRect();
-    var W = stage.clientWidth, H = stage.clientHeight, u = unit();
-    var leftRoom = main.left, rightRoom = W - main.right;
-    var pad = 18;
-    var fitsSides = leftRoom > 180 * u;
-    // photos gather on the left of the main window
-    // photos gather on the left of the main window
-    var plan = fitsSides ? [
-      ["product-shot",   pad,                           H * 0.04, 0.25],
-      ["airpods-docked", leftRoom - 132 * u - pad * 0.5, H * 0.24, 0.33],
-      ["in-hand",        pad * 1.5,                     H * 0.42, 0.41]
+    var H = stage.clientHeight, u = unit(), pad = 18;
+    var leftRoom = main.left;
+    var ids = config.open || [];
+    var slots = leftRoom > 180 * u ? [
+      [function () { return pad; },                                     0.04],
+      [function (el) { return leftRoom - el.offsetWidth - pad * 0.5; }, 0.24],
+      [function () { return pad * 1.5; },                               0.42]
     ] : [
-      ["product-shot",   pad,          H * 0.04, 0.25],
-      ["airpods-docked", pad * 3,      H * 0.3,  0.33]
+      [function () { return pad; },     0.04],
+      [function () { return pad * 3; }, 0.3]
     ];
-    plan.forEach(function (p) { openWin(p[0], p[1], p[2], p[3]); });
+    ids.slice(0, slots.length).forEach(function (id, i) {
+      openWin(id, slots[i][0], H * slots[i][1], 0.25 + i * 0.08);
+    });
   }
 
   function drag(el, handle) {
@@ -233,8 +260,8 @@
   });
 
   /* ---------------------------------------------------------
-     Scrolling: the main window drives the sky.
-     The mouse wheel anywhere on the page scrolls the main window.
+     Scrolling the main window drifts the sky. The mouse wheel
+     anywhere on the page scrolls the main window.
      --------------------------------------------------------- */
   var ticking = false;
   doc.addEventListener("scroll", function () {
@@ -242,7 +269,7 @@
     progress = max > 0 ? clamp(doc.scrollTop / max, 0, 1) : 0;
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(function () { ticking = false; placeSky(); });
+      requestAnimationFrame(function () { ticking = false; paint(); });
     }
   }, { passive: true });
 
@@ -257,14 +284,16 @@
      --------------------------------------------------------- */
   function layout() {
     bubBox = sizeCanvas(bubCanvas);
-    placeSky();
+    paint();
   }
 
   layout();
   seedBubbles();
   requestAnimationFrame(tickBubbles);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && !reduce) { last = 0; requestAnimationFrame(tickBubbles); } });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !reduce) { last = 0; requestAnimationFrame(tickBubbles); }
+  });
   window.addEventListener("resize", function () { layout(); seedBubbles(); if (reduce) tickBubbles(0); });
-  requestAnimationFrame(runIntro);
+  animateMix(1, 1500);
   openDefaults();
 })();

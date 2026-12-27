@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>F10 Interior Lighting — Finn Jensen</title>
+  <meta name="description" content="Finn Jensen's BMW F10 interior lighting retrofit: addressable LEDs, a custom harness and a dash-integrated switch.">
+  <meta name="theme-color" content="#c0c0c0">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Pixelify+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+  <link rel="stylesheet" href="../css/air.css">
+</head>
+<body data-root="../" class="air">
+  <script type="application/json" id="air-config">{"assets":"assets/projects/f10/","open":["interior-lit","strip-bench-test","mounting-clip-cad"],"photos":{
+    "interior-lit":{"file":"interior-lit.jpg","w":120,"alt":"The F10 interior at night with blue accent lighting along the dash and door"},
+    "strip-bench-test":{"file":"strip-bench-test.jpg","w":120,"alt":"An LED strip powered up and tested on the bench before install"},
+    "mounting-clip-cad":{"file":"mounting-clip-cad.jpg","w":160,"alt":"CAD model of the 3D printed clamp-style mounting clip"},
+    "fuse-box-1":{"file":"fuse-box-1.jpg","w":120,"alt":"The car's fuse panel where the harness ties into 12V"},
+    "fuse-box-2":{"file":"fuse-box-2.jpg","w":120,"alt":"Another view of the fuse panel and harness connection"}}}</script>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="air-bubbles" aria-hidden="true"></canvas>
+
+  <main class="air-stage">
+    <article class="win win--air" aria-labelledby="air-title">
+      <div class="win__bar">
+        <h1 class="win__title" id="air-title">F10 Interior Lighting – Electronics Retrofit</h1>
+        <a class="win__close" href="../index.html" aria-label="Close and go home"><svg viewBox="0 0 8 7" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z"/></svg></a>
+      </div>
+
+      <div class="air-doc" tabindex="0">
+        <header class="air-hero">
+          <p class="air-kicker">Project 03 / BMW F10 5 Series electronics retrofit</p>
+          <h2 class="air-name">F10 Interior Lighting</h2>
+          <p class="air-tag">New lighting in an older interior, controlled from a switch that looks like it came with the car.</p>
+        </header>
+
+        <div class="air-screen air-screen--photo">
+          <img src="../assets/projects/f10/hero.jpg" alt="Dot-matrix illustration of the white BMW F10" width="1100" height="734">
+        </div>
+
+        <fieldset class="group">
+          <legend>Spec sheet</legend>
+          <dl class="props">
+            <dt>Platform</dt><dd>BMW F10</dd>
+            <dt>Scope</dt><dd>Interior lighting retrofit, fully reversible</dd>
+            <dt>Control</dt><dd>Dash-integrated switch, brightness and color</dd>
+            <dt>Electrical</dt><dd>12V, addressable LED, custom harness</dd>
+            <dt>Fabrication</dt><dd>3D printed clamp-style mounting clips <button type="button" class="btn98 btn98--sm" data-open="mounting-clip-cad">mounting-clip-cad.jpg</button></dd>
+            <dt>Code</dt><dd>Arduino</dd>
+          </dl>
+        </fieldset>
+
+        <section class="air-sec">
+          <h3>The goal</h3>
+          <p>Bolt-on interior lighting kits are easy to spot and often don't fit well. I wanted something built for the car, light with no visible source, and one control on the dash that a passenger would assume was factory.</p>
+        </section>
+
+        <figure class="m-shot"><img src="../assets/projects/f10/interior-lit.jpg" alt="The F10 interior at night with blue accent lighting along the dash and door" loading="lazy"><figcaption>interior-lit.jpg</figcaption></figure>
+
+        <section class="air-sec">
+          <h3>Electrical and control</h3>
+          <ul class="points">
+            <li><b>Bench test first.</b> Every run got powered up and checked outside the car before a single panel came off. Finding a dead segment on the floor costs minutes; finding it behind a door card costs an evening.
+              <span class="btn-row"><button type="button" class="btn98 btn98--sm" data-open="strip-bench-test">strip-bench-test.jpg</button></span></li>
+            <li><b>Harness.</b> Wiring routed behind the trim and tied into the car's 12V system at the fuse panel, with connectors at each run so a panel can still come off without cutting.
+              <span class="btn-row"><button type="button" class="btn98 btn98--sm" data-open="fuse-box-1">fuse-box-1.jpg</button>
+              <button type="button" class="btn98 btn98--sm" data-open="fuse-box-2">fuse-box-2.jpg</button></span></li>
+            <li><b>Switch.</b> A control integrated into the dash rather than an app or a fob. Reach for it without looking.</li>
+            <li><b>Programming.</b> I wrote the control logic so the same switch sets both brightness and color, which is the interesting constraint: one physical input, two dimensions of output, and it has to be obvious to use while driving.</li>
+          </ul>
+        </section>
+
+        <div class="m-pair">
+          <figure class="m-shot"><img src="../assets/projects/f10/strip-bench-test.jpg" alt="An LED strip powered up and tested on the bench before install" loading="lazy"><figcaption>strip-bench-test.jpg</figcaption></figure>
+          <figure class="m-shot"><img src="../assets/projects/f10/fuse-box-1.jpg" alt="The car's fuse panel where the harness ties into 12V" loading="lazy"><figcaption>fuse-box-1.jpg</figcaption></figure>
+        </div>
+
+        <section class="air-sec">
+          <h3>What it taught me</h3>
+          <p>Retrofit work is mostly a packaging problem. The electronics were straightforward; making them disappear into a car that was designed without them is where the engineering was.</p>
+        </section>
+
+        <figure class="m-shot"><img src="../assets/projects/f10/mounting-clip-cad.jpg" alt="CAD model of the 3D printed clamp-style mounting clip" loading="lazy"><figcaption>mounting-clip-cad.jpg</figcaption></figure>
+
+        <div class="air-end">
+          <a class="btn98" href="../contact.html">Contact me</a>
+          <span class="air-status">Done</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="taskbar" aria-label="Main">
+    <div class="tb-tasks">
+      <button type="button" class="tb-btn tb-btn--projects is-current" data-projects-toggle aria-expanded="false" aria-controls="projects-window"><span class="sr-only">Projects</span></button>
+      <a class="tb-btn tb-btn--resume" href="../resume.html"><span class="sr-only">Resume</span></a>
+      <a class="tb-btn tb-btn--contact" href="../contact.html"><span class="sr-only">Contact</span></a>
+    </div>
+    <div class="tray">
+      <canvas class="clock" width="38" height="7" aria-hidden="true"></canvas>
+      <time class="sr-only" data-clock-text></time>
+    </div>
+  </nav>
+  <script src="../js/air.js"></script>
+
+  <script src="../js/projects.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

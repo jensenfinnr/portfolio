@@ -9,17 +9,17 @@
   background: var(--sky);
 }
 
-/* The sky is taller than the screen so it can glide to a new spot.
-   --sky-y is set by air.js: it starts where the home page sits and
-   eases up into the sky, then drifts a little as you scroll. */
+/* The cloud photo at its real size; air.js moves and scales it.
+   It starts exactly where the home page shows it, glides up on the
+   way in and sweeps back on the way out. */
 .sky {
   position: fixed;
   left: 0;
-  right: 0;
   top: 0;
-  height: 220dvh;
-  background: url("../assets/clouds.jpg") center / cover no-repeat;
-  transform: translate3d(0, var(--sky-y, -60dvh), 0);
+  width: 1158px;
+  height: 1836px;
+  background: url("../assets/clouds.jpg") 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 0;
   will-change: transform;
 }
 
@@ -241,6 +241,18 @@
 .air .win--photo.is-intro { animation-delay: var(--d, 0s); }
 @keyframes win-open { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
+/* Photo heroes (instead of the black screen) */
+.air-screen--photo { padding: calc(2 * var(--u)); background: var(--face); }
+.air-screen--photo img { width: 100%; height: auto; }
+
+/* Leaving: windows fold away while the sky sweeps back home */
+body.is-leaving .win--air,
+body.is-leaving .win--photo,
+body.is-leaving .win--photo.is-intro,
+body.is-leaving .win--popup { animation: win-close 0.24s steps(4) 0s forwards; }
+.is-leaving .air-bubbles { opacity: 0; transition: opacity 0.4s; }
+@keyframes win-close { to { clip-path: inset(0 100% 100% 0); } }
+
 @media (min-width: 900px) {
   .m-shot, .m-pair { display: none; }
 }
@@ -252,9 +264,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .air .win--air, .air .win--photo.is-intro { animation: none; }
+  .air .win--air, .air .win--photo.is-intro,
+  .is-leaving .win--air, .is-leaving .win--photo, .is-leaving .win--popup { animation: none; }
 }
 
 @media (max-width: 899px) {
   .win--photo { width: 78vw; max-width: 340px; }
 }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)); margin-top: calc(4 * var(--u)); }
+.props dd .btn98--sm { margin-left: calc(4 * var(--u)); vertical-align: middle; }
