@@ -27,7 +27,7 @@ window.PROJECT_GROUPS = [
     icon: "assets/icons/paint-sprite.png",
     sprite: { src: "assets/icons/paint-sprite.png", frames: 10, ms: 150, mode: "once" }, // plays once per hover
     items: [
-      { title: "Design Project 1", subtitle: "Coming soon", href: "", icon: "" },
+      { title: "BMW Concept", subtitle: "Independent Design Study", href: "projects/bmw-concept.html", icon: "assets/projects/proj1icon.png" },
       { title: "Design Project 2", subtitle: "Coming soon", href: "", icon: "" }
     ]
   }
